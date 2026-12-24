@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bếp Nhà Son | Chè, xôi nhà nấu, giao quanh Vạn Ninh</title>
+  <meta name="description" content="Chè, xôi, đồ ăn vặt, hải sản và hàng Tết của Bếp Nhà Son. Chọn món trên trang rồi nhắn Zalo hoặc gọi điện, Son giao quanh Vạn Ninh, Khánh Hòa.">
+  <meta name="theme-color" content="#ce1212">
+
+  <!-- Thẻ chia sẻ lên Facebook (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Bếp Nhà Son">
+  <meta property="og:title" content="Bếp Nhà Son | Chè xôi nhà nấu, đặt là có người giao">
+  <meta property="og:description" content="Chè, xôi, đồ ăn vặt, hải sản và hàng Tết. Chọn món, nhắn Zalo hoặc gọi điện, Son giao quanh Vạn Ninh, Khánh Hòa.">
+  <!-- Ảnh xem trước khi chia sẻ link lên Facebook. Phải là địa chỉ đầy đủ.
+       Hiện dùng tạm hero.jpg (800x800). Khi có ảnh images/share.jpg (1200x630):
+       đổi "hero.jpg" thành "share.jpg" và đổi 800 / 800 bên dưới thành 1200 / 630. -->
+  <link rel="canonical" href="https://bepnhason-vanninh.github.io/">
+  <meta property="og:url" content="https://bepnhason-vanninh.github.io/">
+  <meta property="og:image" content="https://bepnhason-vanninh.github.io/images/hero.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Bếp Nhà Son: chè, xôi nhà nấu">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ce1212'/%3E%3Cpath d='M14 30h36a18 18 0 0 1-36 0z' fill='%23fff'/%3E%3Ccircle cx='26' cy='27' r='4' fill='%23fff'/%3E%3Ccircle cx='36' cy='26' r='4' fill='%23fff'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="products.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#thucdon">Bỏ qua, tới thực đơn</a>
+
+  <!-- ================= MENU DÍNH ================= -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-in">
+      <a class="logo" href="#trangchu" aria-label="Bếp Nhà Son, về đầu trang">Bếp Nhà Son<span aria-hidden="true">.</span></a>
+
+      <nav class="nav" id="mainNav" aria-label="Menu chính">
+        <ul>
+          <li><a href="#trangchu">Trang chủ</a></li>
+          <li><a href="#cauchuyen">Câu chuyện</a></li>
+          <li><a href="#thucdon">Thực đơn</a></li>
+          <li><a href="#dip">Đặt theo dịp</a></li>
+          <li><a href="#lienhe">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-red btn-order-top" href="#datmon">
+        Đặt món
+        <span class="count-badge" data-cart-badge hidden>0</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+        <svg class="ic-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="data-error" id="dataError" role="alert" hidden></div>
+
+  <noscript>
+    <p class="noscript">Trang cần bật JavaScript để chọn món. Bạn có thể nhắn Bếp Nhà Son qua <a href="https://www.facebook.com/angsonsac">Facebook</a>.</p>
+  </noscript>
+
+  <main>
+
+    <!-- ================= ĐẦU TRANG ================= -->
+    <section class="hero" id="trangchu">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="eyebrow">Giao quanh <span data-khuvuc>Vạn Ninh, Khánh Hòa</span></p>
+          <h1>Chè xôi nhà nấu, <span>đặt là có người giao</span></h1>
+          <p class="lead">Chè, xôi, đồ ăn vặt, hải sản và hàng Tết. Bạn chọn món trên trang này, rồi nhắn Zalo hoặc gọi điện cho Son.</p>
+          <div class="hero-btns">
+            <a class="btn btn-red btn-lg" href="#thucdon">Xem thực đơn</a>
+            <a class="btn btn-outline btn-lg" href="#lienhe" data-tel>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+              <span>Gọi <span data-sdt>cho Son</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-plate">
+            <!-- Hình vẽ tạm. Có ảnh images/hero.jpg thì ảnh tự hiện đè lên. -->
+            <svg class="hero-svg" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="196" fill="#26262b"/>
+              <circle cx="200" cy="200" r="168" fill="none" stroke="#3b3b44" stroke-width="4"/>
+              <path d="M58 300c40-30 70-40 110-36-30 26-70 40-110 36z" fill="#3f9a52"/>
+              <path d="M58 300c40-30 70-40 110-36" fill="none" stroke="#2f7a3f" stroke-width="3"/>
+              <path d="M70 318c44-14 78-12 108 6-38 12-74 10-108-6z" fill="#4fae62"/>
+              <circle cx="200" cy="196" r="126" fill="#fdfaf4"/>
+              <circle cx="200" cy="196" r="126" fill="none" stroke="#e8dfcf" stroke-width="3"/>
+              <circle cx="200" cy="196" r="106" fill="#f1d9a8"/>
+              <path d="M128 180c24-20 52 6 78-8s48-18 70 4" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+              <path d="M134 232c22 10 44-6 68 4s46 8 64-6" fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+              <g fill="#fbf4e6" stroke="#e5cf9f" stroke-width="3">
+                <circle cx="168" cy="168" r="28"/>
+                <circle cx="232" cy="160" r="26"/>
+                <circle cx="186" cy="228" r="27"/>
+                <circle cx="246" cy="220" r="25"/>
+              </g>
+              <g fill="#ffffff" opacity=".9">
+                <circle cx="158" cy="158" r="7"/>
+                <circle cx="223" cy="151" r="6"/>
+                <circle cx="176" cy="218" r="6"/>
+                <circle cx="237" cy="211" r="6"/>
+              </g>
+              <g fill="#3a2a1e">
+                <ellipse cx="205" cy="196" rx="3" ry="1.6" transform="rotate(30 205 196)"/>
+                <ellipse cx="214" cy="190" rx="3" ry="1.6" transform="rotate(-20 214 190)"/>
+                <ellipse cx="150" cy="200" rx="3" ry="1.6" transform="rotate(10 150 200)"/>
+                <ellipse cx="270" cy="186" rx="3" ry="1.6" transform="rotate(-40 270 186)"/>
+                <ellipse cx="220" cy="256" rx="3" ry="1.6" transform="rotate(50 220 256)"/>
+              </g>
+              <g fill="#ffffff">
+                <ellipse cx="198" cy="186" rx="3" ry="1.6" transform="rotate(-30 198 186)"/>
+                <ellipse cx="262" cy="244" rx="3" ry="1.6" transform="rotate(20 262 244)"/>
+                <ellipse cx="160" cy="248" rx="3" ry="1.6" transform="rotate(-10 160 248)"/>
+              </g>
+              <path d="M300 92l46-40" stroke="#c9c9cf" stroke-width="12" stroke-linecap="round"/>
+              <ellipse cx="292" cy="102" rx="22" ry="14" transform="rotate(-40 292 102)" fill="#dcdce2"/>
+            </svg>
+            <img class="hero-img" src="images/hero.jpg" alt="Chè cốm hạt sen đậu xanh và xôi cốm tươi của Bếp Nhà Son" width="800" height="800" decoding="async" fetchpriority="high" onload="this.classList.add('is-loaded')" onerror="this.parentNode.removeChild(this)">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CÂU CHUYỆN ================= -->
+    <section class="section" id="cauchuyen">
+      <div class="wrap story">
+        <figure class="story-art">
+          <!-- Hình vẽ tạm. Có ảnh images/cauchuyen.jpg thì ảnh tự hiện đè lên. -->
+          <svg class="story-svg" viewBox="0 0 480 360" aria-hidden="true">
+            <rect width="480" height="360" fill="#fbe7e7"/>
+            <circle cx="400" cy="70" r="34" fill="#ffd77a"/>
+            <path d="M0 250c80-26 160-26 240-6s160 18 240-4v120H0z" fill="#f4d3d3"/>
+            <rect x="0" y="292" width="480" height="68" fill="#3a3a42"/>
+            <path d="M20 326h40M100 326h40M180 326h40M260 326h40M340 326h40M420 326h40" stroke="#f1f1f1" stroke-width="5" stroke-linecap="round"/>
+            <rect x="44" y="166" width="150" height="126" fill="#ffffff"/>
+            <path d="M32 172l87-62 87 62z" fill="#ce1212"/>
+            <rect x="150" y="104" width="18" height="40" fill="#8f1010"/>
+            <path d="M159 96c-10-12 8-20-2-34M171 92c-8-10 6-16-1-28" fill="none" stroke="#bdbdc4" stroke-width="5" stroke-linecap="round"/>
+            <rect x="60" y="192" width="44" height="36" rx="4" fill="#ffe9a8" stroke="#e2c46b" stroke-width="3"/>
+            <path d="M82 192v36M60 210h44" stroke="#e2c46b" stroke-width="3"/>
+            <rect x="124" y="214" width="46" height="78" rx="4" fill="#8a5a3c"/>
+            <circle cx="162" cy="254" r="3.5" fill="#f3d27a"/>
+            <rect x="96" y="140" width="46" height="20" rx="4" fill="#26262b"/>
+            <text x="119" y="156" text-anchor="middle" font-family="Amatic SC, Arial Narrow, sans-serif" font-weight="700" font-size="18" fill="#ffffff">BẾP</text>
+            <g>
+              <rect x="258" y="196" width="62" height="50" rx="6" fill="#f3d27a" stroke="#d6b052" stroke-width="3"/>
+              <path d="M272 214h34a17 17 0 0 1-34 0z" fill="#ffffff"/>
+              <path d="M280 205c-4-5 3-8-1-13M296 205c-4-5 3-8-1-13" fill="none" stroke="#ce1212" stroke-width="3" stroke-linecap="round"/>
+              <path d="M272 264h58c8-26 26-40 48-40h16l14 40c0 12-8 18-20 18H282c-10 0-14-8-10-18z" fill="#ce1212"/>
+              <rect x="300" y="244" width="66" height="14" rx="7" fill="#26262b"/>
+              <path d="M398 224l22 66" stroke="#55555e" stroke-width="7" stroke-linecap="round"/>
+              <path d="M398 224v-26M384 198h28" stroke="#26262b" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="414" cy="242" r="6" fill="#ffd77a"/>
+              <circle cx="300" cy="292" r="27" fill="#26262b"/>
+              <circle cx="300" cy="292" r="10" fill="#b8b8c0"/>
+              <circle cx="420" cy="292" r="27" fill="#26262b"/>
+              <circle cx="420" cy="292" r="10" fill="#b8b8c0"/>
+            </g>
+          </svg>
+          <img class="story-img" src="images/cauchuyen.jpg" alt="Son nấu và đi giao món" width="800" height="600" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.parentNode.removeChild(this)">
+        </figure>
+
+        <div class="story-text">
+          <p class="kicker">Câu chuyện</p>
+          <h2>Quán không có bàn, <span>chỉ có bếp và chiếc xe</span></h2>
+          <p class="story-p">Hôm trước Son đăng Facebook hỏi mai ai ăn chè, ai cần xôi cúng. Hôm sau Son nấu theo đơn. Nấu xong, Son tự chạy đi giao quanh Vạn Ninh.</p>
+          <a class="link-arrow" href="https://www.facebook.com/angsonsac" data-fb target="_blank" rel="noopener">Xem Facebook của Son <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BỐN BƯỚC ================= -->
+    <section class="section section-alt" id="cachdat" aria-labelledby="cachdat-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Cách đặt</p>
+          <h2 id="cachdat-title">Bốn bước <span>là có món</span></h2>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Chọn món</h3>
+            <p>Bấm “Thêm vào đơn” ở thực đơn bên dưới.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Gọi hoặc nhắn Zalo</h3>
+            <p>Bấm “Đặt hàng trên Zalo”, đơn được chép sẵn để bạn dán vào khung chat.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Son xác nhận giá và giờ</h3>
+            <p>Món chưa ghi giá và phí giao, Son báo lại cho bạn.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Giao tận nơi</h3>
+            <p>Nấu xong, Son tự chạy đi giao quanh Vạn Ninh.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= THỰC ĐƠN ================= -->
+    <section class="section" id="thucdon" aria-labelledby="thucdon-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Thực đơn</p>
+          <h2 id="thucdon-title">Bếp <span>có gì</span></h2>
+          <p class="sec-sub">Món chưa ghi giá thì Son báo giá khi bạn đặt.</p>
+        </header>
+
+        <div class="tabs" id="menuTabs" role="tablist" aria-label="Nhóm món"></div>
+        <div class="menu-grid" id="menuGrid" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <!-- ================= ĐẶT THEO DỊP ================= -->
+    <section class="section section-alt" id="dip" aria-labelledby="dip-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Đặt theo dịp</p>
+          <h2 id="dip-title">Ngày cúng, <span>ngày Tết</span></h2>
+        </header>
+        <div class="occasions">
+          <article class="occasion">
+            <svg class="occ-ic" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="28" r="18" fill="#f3d27a"/>
+              <circle cx="26" cy="22" r="3" fill="#e2bd5c"/>
+              <circle cx="38" cy="32" r="4" fill="#e2bd5c"/>
+              <path d="M12 52h40M18 46h28" stroke="#ce1212" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <h3>Cúng rằm, mùng một</h3>
+            <p>Chè và xôi nấu theo đơn. Son hỏi đơn từ hôm trước, nên bạn nhắn sớm một hôm để kịp nấu.</p>
+            <a class="btn btn-outline" href="#thucdon" data-goto-tab="Chè và xôi">Xem chè và xôi</a>
+          </article>
+          <article class="occasion">
+            <svg class="occ-ic" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M18 30a14 14 0 0 1 28 0" fill="none" stroke="#8a5a3c" stroke-width="4"/>
+              <path d="M8 30h48l-6 24H14z" fill="#d9a066"/>
+              <path d="M12 38h40M14 46h36" stroke="#b97f45" stroke-width="3"/>
+              <path d="M32 30c-6-8-14-8-12-2s12 2 12 2zm0 0c6-8 14-8 12-2s-12 2-12 2z" fill="#ce1212"/>
+              <circle cx="32" cy="30" r="3" fill="#8f1010"/>
+            </svg>
+            <h3>Giỏ quà Tết</h3>
+            <p>Có nhiều mẫu giỏ quà. Bạn nhắn Zalo để hỏi mẫu và giá, nhận đặt trước.</p>
+            <a class="btn btn-outline" href="#thucdon" data-goto-tab="Hàng Tết">Xem hàng Tết</a>
+          </article>
+          <article class="occasion">
+            <svg class="occ-ic" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 6c9 7 12 16 10 28H22c-2-12 1-21 10-28z" fill="#e8a27a"/>
+              <path d="M22 20l-8 8 9 2M42 20l8 8-9 2" fill="#e8a27a"/>
+              <path d="M24 34c-2 8-6 12-8 20M29 34c-1 8-2 14-4 20M35 34c1 8 2 14 4 20M40 34c2 8 6 12 8 20" fill="none" stroke="#c7764d" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="28" cy="26" r="2" fill="#26262b"/>
+              <circle cx="36" cy="26" r="2" fill="#26262b"/>
+            </svg>
+            <h3>Khô và mực ngày Tết</h3>
+            <p>Cá mối, cá chỉ vàng, cá bò da và các loại mực. Báo giá theo size, nhận đặt trước.</p>
+            <a class="btn btn-outline" href="#thucdon" data-goto-tab="Hàng Tết">Xem khô và mực</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ĐẶT MÓN ================= -->
+    <section class="section" id="datmon" aria-labelledby="datmon-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Đặt món</p>
+          <h2 id="datmon-title">Đơn <span>của bạn</span></h2>
+        </header>
+
+        <div class="order-layout">
+          <div class="order-left">
+
+            <!-- Đơn của bạn -->
+            <div class="box" id="cartBox">
+              <h3 class="box-title" id="cartTitle" tabindex="-1">Đơn của bạn <span class="box-count" id="cartCountText"></span></h3>
+              <div id="cartList"></div>
+              <div id="cartTotal"></div>
+              <p class="field-error" id="cartError" hidden></p>
+            </div>
+
+            <!-- Gợi ý món -->
+            <div class="box" id="suggestBox">
+              <h3 class="box-title">Gợi ý món</h3>
+              <div class="search">
+                <label class="sr-only" for="suggestSearch">Tìm món</label>
+                <svg class="search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <input type="search" id="suggestSearch" placeholder="Tìm món, gõ không dấu cũng được" autocomplete="off" enterkeyhint="search">
+              </div>
+              <ul class="sg-list" id="suggestList"></ul>
+              <p class="sg-empty" id="suggestEmpty" hidden></p>
+              <button class="btn btn-ghost btn-block" type="button" id="suggestAll" aria-expanded="false">Xem hết món</button>
+            </div>
+          </div>
+
+          <!-- Thông tin nhận hàng -->
+          <form class="box order-form" id="orderForm" novalidate>
+            <h3 class="box-title">Thông tin nhận hàng</h3>
+
+            <div class="field">
+              <label for="fTen">Tên người nhận <span class="req" aria-hidden="true">*</span></label>
+              <input id="fTen" name="ten" type="text" autocomplete="name" required aria-describedby="eTen">
+              <p class="field-error" id="eTen" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="fSdt">Số điện thoại <span class="req" aria-hidden="true">*</span></label>
+              <input id="fSdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="eSdt">
+              <p class="field-error" id="eSdt" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="fDiachi">Địa chỉ giao <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="fDiachi" name="diachi" rows="2" autocomplete="street-address" required placeholder="Số nhà, đường, thôn, xã" aria-describedby="eDiachi"></textarea>
+              <p class="field-error" id="eDiachi" hidden></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fNgay">Ngày nhận</label>
+                <input id="fNgay" name="ngay" type="date" aria-describedby="eNgay">
+                <p class="field-error" id="eNgay" hidden></p>
+              </div>
+              <div class="field">
+                <label for="fGio">Giờ nhận</label>
+                <input id="fGio" name="gio" type="time">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fGhichu">Ghi chú</label>
+              <textarea id="fGhichu" name="ghichu" rows="3" placeholder="Ví dụ: gọi trước khi giao"></textarea>
+            </div>
+
+            <p class="req-note"><span class="req" aria-hidden="true">*</span> là ô cần điền.</p>
+
+            <button class="btn btn-red btn-lg btn-block btn-zalo" type="submit" id="zaloBtn">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.1-2.2c1 .3 2.1.4 3.3.4 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+              Đặt hàng trên Zalo
+            </button>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <p class="zalo-hint">Bấm nút là Zalo của Son mở ra, đơn đã chép sẵn. Bạn dán vào khung chat rồi bấm gửi.</p>
+
+            <div class="copy-result" id="copyResult" hidden>
+              <p class="copy-msg" id="copyMsg" role="status"></p>
+              <label class="copy-label" for="copyText" id="copyLabel">Nội dung đơn</label>
+              <textarea class="copy-text" id="copyText" rows="9" readonly></textarea>
+              <div class="copy-btns">
+                <button class="btn btn-outline" type="button" id="copyAgain">Chép lại</button>
+                <a class="btn btn-red" id="openZalo" href="#" data-zalo target="_blank" rel="noopener">Mở Zalo</a>
+              </div>
+            </div>
+
+            <div class="or-call">
+              <span>hoặc</span>
+            </div>
+            <a class="btn btn-outline btn-lg btn-block" href="#lienhe" data-tel>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+              <span>Gọi đặt món <span data-sdt></span></span>
+            </a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIÊN HỆ ================= -->
+    <section class="section section-alt" id="lienhe" aria-labelledby="lienhe-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Liên hệ</p>
+          <h2 id="lienhe-title">Nhắn <span>Son</span></h2>
+        </header>
+        <div class="contacts">
+          <a class="contact" href="#lienhe" data-tel>
+            <span class="contact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+            <span class="contact-body">
+              <span class="contact-title">Gọi điện</span>
+              <span class="contact-val" data-sdt></span>
+            </span>
+          </a>
+          <a class="contact" href="#lienhe" data-zalo target="_blank" rel="noopener">
+            <span class="contact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.1-2.2c1 .3 2.1.4 3.3.4 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg></span>
+            <span class="contact-body">
+              <span class="contact-title">Nhắn Zalo</span>
+              <span class="contact-val" data-sdt></span>
+            </span>
+          </a>
+          <a class="contact" href="https://www.facebook.com/angsonsac" data-fb target="_blank" rel="noopener">
+            <span class="contact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.6C11.6 2 10.8 3.8 10.8 6v2H8.5v3h2.3v11H14V11h2.6l.4-3z"/></svg></span>
+            <span class="contact-body">
+              <span class="contact-title">Facebook</span>
+              <span class="contact-val">Xem bài đăng mới của Son</span>
+            </span>
+          </a>
+          <div class="contact">
+            <span class="contact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+            <span class="contact-body">
+              <span class="contact-title">Khu vực giao</span>
+              <span class="contact-val">Quanh <span data-khuvuc>Vạn Ninh, Khánh Hòa</span>. Phí giao Son báo khi xác nhận đơn.</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CHÂN TRANG ================= -->
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <p class="footer-logo">Bếp Nhà Son<span aria-hidden="true">.</span></p>
+      <p>Chè, xôi nhà nấu. Giao quanh <span data-khuvuc>Vạn Ninh, Khánh Hòa</span>.</p>
+      <p>Điện thoại và Zalo: <a href="#lienhe" data-tel><span data-sdt></span></a></p>
+      <p><a href="https://www.facebook.com/angsonsac" data-fb target="_blank" rel="noopener">Facebook Bếp Nhà Son</a></p>
+      <p class="footer-small">Trang này không lưu và không gửi thông tin của bạn đi đâu. Đơn chỉ được chép vào máy của bạn để bạn tự gửi qua Zalo.</p>
+      <p class="footer-small">&copy; <span data-year>2026</span> Bếp Nhà Son</p>
+    </div>
+  </footer>
+
+  <!-- ================= THANH CUỐI MÀN HÌNH (ĐIỆN THOẠI) ================= -->
+  <div class="mbar" id="mbar">
+    <a class="mbar-btn mbar-call" href="#lienhe" data-tel>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      Gọi
+    </a>
+    <a class="mbar-btn mbar-cart" href="#datmon">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M7 7V6a5 5 0 0 1 10 0v1h3.2l-1.1 14H4.9L3.8 7zm2 0h6V6a3 3 0 0 0-6 0z"/></svg>
+      <span>Xem đơn (<span data-cart-count>0</span> món)</span>
+    </a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+HƯỚNG DẪN DÙNG WEB BẾP NHÀ SON
+==============================
+
+Web gồm các file sau, để chung trong một thư mục:
+  index.html            trang web
+  products.js           THỰC ĐƠN, GIÁ, TRẠNG THÁI  <- file duy nhất cần sửa hằng ngày
+  assets/css/style.css  giao diện (không cần sửa)
+  assets/js/app.js      xử lý đặt món (không cần sửa)
+  images/               ảnh món (xem images/README.txt)
+
+Mở thử trên máy: bấm đúp vào index.html là web chạy, không cần cài gì.
+Sửa products.js bằng Notepad (Windows), TextEdit (Mac, chọn chế độ chữ thường)
+hoặc VS Code. Sửa xong bấm Lưu, rồi mở lại index.html để xem.
+
+
+-------------------------------------------------------------
+1. THÊM ẢNH MÓN
+-------------------------------------------------------------
+Bước 1. Chụp món, để món nằm giữa khung (web sẽ cắt ảnh thành hình tròn).
+Bước 2. Cắt ảnh thành hình vuông, khoảng 800 x 800.
+        Nén cho nhẹ dưới 200KB, ví dụ ở trang squoosh.app hoặc tinypng.com.
+Bước 3. Đổi tên ảnh đúng theo mã món, chữ thường, đuôi .jpg.
+        Ví dụ Chè cốm hạt sen -> checom.jpg. Danh sách tên đầy đủ ở images/README.txt
+Bước 4. Chép ảnh vào thư mục images.
+Bước 5. Mở lại index.html: ảnh tự hiện. Không phải sửa code.
+
+Nếu ảnh không hiện mà vẫn thấy đĩa tròn ghi tên món, thì tên ảnh đang sai.
+Các lỗi hay gặp: CheCom.jpg (có chữ hoa), checom.JPG, checom.png, checom.jpeg,
+"che com.jpg" (có khoảng trắng). Đổi lại cho đúng là được.
+
+Ảnh đầu trang:  images/hero.jpg (đã có ảnh Chè Cốm, Xôi Cốm)
+Ảnh câu chuyện: images/cauchuyen.jpg (ngang 4:3)
+Ảnh chia sẻ lên Facebook: images/share.jpg (ngang, đúng 1200 x 630)
+
+
+-------------------------------------------------------------
+2. SỬA GIÁ
+-------------------------------------------------------------
+Bước 1. Mở products.js, tìm tên món (bấm Ctrl+F trên Windows, Cmd+F trên Mac).
+Bước 2. Sửa dòng gia:
+          gia: null,        ->  gia: 25000,
+        Chỉ ghi số: không dấu chấm, không chữ "đ", không khoảng trắng.
+        Muốn bỏ giá (web hiện "Liên hệ báo giá"): ghi lại  gia: null,
+Bước 3. Lưu file, mở lại index.html để xem giá mới.
+
+Món ghi donvi: "ký" thì giá là giá 1 ký. Khách đặt 1,5 ký, web tự nhân ra tiền.
+
+Giá sỉ (đặt nhiều thì rẻ hơn): thêm dòng giasi vào món, xem mẫu ở món
+"Giỏ quà Tết mã 38" trong products.js:
+    giasi: [ { tu: 5, gia: 590000 }, { tu: 10, gia: 580000 } ]
+Khách chọn từ 5 giỏ, web tự tính 590.000đ mỗi giỏ.
+
+
+-------------------------------------------------------------
+3. BÁO HẾT MÓN
+-------------------------------------------------------------
+Bước 1. Mở products.js, tìm món.
+Bước 2. Sửa dòng tt:
+          tt: "Còn hàng",   ->  tt: "Hết",
+        Món hết sẽ bị làm mờ, khóa nút đặt, và không hiện trong phần gợi ý.
+Bước 3. Có hàng lại thì sửa về  tt: "Còn hàng",  hoặc  tt: "Nhận đặt trước",
+
+Chỉ dùng một trong ba chữ: "Còn hàng"   "Nhận đặt trước"   "Hết"
+
+
+-------------------------------------------------------------
+4. THÊM HOẶC BỚT MÓN
+-------------------------------------------------------------
+Thêm món: chép nguyên một khối từ dấu { tới dấu }, dán xuống dưới món cuối cùng,
+nhớ có dấu phẩy giữa hai khối, rồi đổi id, ten, nhom, gia, donvi, tt, anh, mota.
+  - id viết liền, không dấu, chữ thường, không trùng món khác (ví dụ "banhtet").
+  - nhom ghi giống một tên trong danh sách NHOM để món vào đúng tab.
+  - anh ghi "images/<id>.jpg", ví dụ "images/banhtet.jpg".
+Bớt món: xóa nguyên khối { ... } của món đó, kể cả dấu phẩy ngay sau nó.
+
+Đổi món gợi ý ở phần Đặt món: sửa danh sách goiy trong SHOP (ghi id món).
+Đổi số điện thoại: sửa sdt trong SHOP. Mọi nút Gọi và nút Zalo trên web lấy số này.
+
+Lỡ gõ sai dấu thì đầu trang hiện dòng đỏ báo products.js bị lỗi.
+Kiểm tra lại chỗ vừa sửa: thiếu dấu phẩy, thiếu dấu ngoặc kép " hoặc dấu ngoặc.
+
+
+-------------------------------------------------------------
+5. WEB TRÊN MẠNG (GitHub Pages, miễn phí)
+-------------------------------------------------------------
+Địa chỉ web:        https://bepnhason-vanninh.github.io/
+Tài khoản GitHub:   bepnhason-vanninh
+Kho chứa web:       https://github.com/bepnhason-vanninh/bepnhason-vanninh.github.io
+
+Web chạy từ kho chứa trên, nhánh main. Sửa file nào trong kho thì web đổi theo.
+Kho phải để Public thì mới dùng GitHub Pages miễn phí được, nên ai cũng xem
+được các file trong kho. Đừng để thông tin riêng trong thư mục web.
+
+Sửa web sau khi đã đưa lên:
+  - Sửa giá, báo hết: trên github.com, mở products.js, bấm hình cây bút,
+    sửa, rồi bấm Commit changes. Làm được cả trên điện thoại.
+  - Thêm ảnh: mở thư mục images trên github.com, bấm Add file, chọn Upload files,
+    kéo ảnh vào, bấm Commit changes.
+  - Web cập nhật sau 1 đến 2 phút. Điện thoại còn thấy bản cũ thì tải lại trang.
+
+Ảnh xem trước khi chia sẻ lên Facebook:
+  - Hiện web dùng tạm ảnh đầu trang hero.jpg.
+  - Có ảnh images/share.jpg (ngang, 1200 x 630) rồi thì tải ảnh lên thư mục images,
+    mở index.html, tìm dòng
+        <meta property="og:image" content="https://bepnhason-vanninh.github.io/images/hero.jpg">
+    đổi hero.jpg thành share.jpg, và đổi 800 / 800 ở hai dòng ngay dưới
+    thành 1200 / 630.
+  - Vào developers.facebook.com/tools/debug, dán link web, bấm Scrape Again
+    để Facebook cập nhật ảnh và tiêu đề.
+
+Muốn tên miền riêng (ví dụ bepnhason.com): phải mua, khoảng vài trăm nghìn
+đồng mỗi năm. Mua xong vào Settings > Pages của kho, mục Custom domain,
+gắn vào web đang chạy, không phải làm lại web.
+
+Cách khác, không cần GitHub: Netlify Drop
+  - Vào app.netlify.com/drop, đăng nhập (miễn phí) để link không bị xóa.
+  - Kéo nguyên thư mục web thả vào trang, có ngay link dạng https://....netlify.app
+  - Mỗi lần sửa thì kéo thả lại cả thư mục (ở mục Deploys của trang web đó).
+
+
+-------------------------------------------------------------
+6. ĐƠN HÀNG ĐẾN BẰNG CÁCH NÀO
+-------------------------------------------------------------
+Web không lưu đơn, không gửi đơn đi đâu, không thu tiền online.
+Khách bấm "Đặt hàng trên Zalo": web chép sẵn nội dung đơn vào máy khách rồi mở
+Zalo của số trong SHOP.sdt. Khách dán vào khung chat và bấm gửi.
+Son nhận đơn qua tin nhắn Zalo (hoặc cuộc gọi), rồi báo lại giá, phí giao
+và giờ giao cho khách.
