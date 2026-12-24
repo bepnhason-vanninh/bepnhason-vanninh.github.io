@@ -84,10 +84,12 @@ Kiểm tra lại chỗ vừa sửa: thiếu dấu phẩy, thiếu dấu ngoặc 
 5. WEB TRÊN MẠNG (GitHub Pages, miễn phí)
 -------------------------------------------------------------
 Địa chỉ web:        https://bepnhason-vanninh.github.io/
-Tài khoản GitHub:   bepnhason-vanninh
+Tổ chức GitHub:     bepnhason-vanninh (đăng nhập GitHub bằng tài khoản vothanhtong)
 Kho chứa web:       https://github.com/bepnhason-vanninh/bepnhason-vanninh.github.io
 
 Web chạy từ kho chứa trên, nhánh main. Sửa file nào trong kho thì web đổi theo.
+Muốn cho Son tự sửa: Son tạo tài khoản GitHub riêng, rồi vào trang tổ chức
+bepnhason-vanninh > People > Invite member để mời Son vào.
 Kho phải để Public thì mới dùng GitHub Pages miễn phí được, nên ai cũng xem
 được các file trong kho. Đừng để thông tin riêng trong thư mục web.
 
@@ -96,7 +98,15 @@ Sửa web sau khi đã đưa lên:
     sửa, rồi bấm Commit changes. Làm được cả trên điện thoại.
   - Thêm ảnh: mở thư mục images trên github.com, bấm Add file, chọn Upload files,
     kéo ảnh vào, bấm Commit changes.
-  - Web cập nhật sau 1 đến 2 phút. Điện thoại còn thấy bản cũ thì tải lại trang.
+  - Sửa file trên máy tính (thư mục web này) thì phải đưa lên lại mới thấy.
+    Mở Terminal trong thư mục web, gõ:
+        git pull
+        git add -A
+        git commit -m "Sua gia"
+        git push
+    Đã sửa trên github.com thì nhớ chạy git pull trước, để máy có bản mới nhất.
+  - Web cập nhật sau 1 đến 2 phút. Điện thoại còn thấy bản cũ thì tải lại trang
+    (GitHub giữ bản cũ tối đa 10 phút).
 
 Ảnh xem trước khi chia sẻ lên Facebook:
   - Hiện web dùng tạm ảnh đầu trang hero.jpg.
