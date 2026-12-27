@@ -157,14 +157,6 @@ window.THUCDON =
       "id": "matong"
     },
     {
-      "ten": "Gà nướng",
-      "tt": "Còn hàng",
-      "nhom": "Nhà làm",
-      "anh": "images/ganuong.jpg",
-      "gioithieu": "Gà ướp gia vị, nướng trên bếp than.",
-      "id": "ganuong"
-    },
-    {
       "ten": "Giỏ quà Tết",
       "donvi": "giỏ",
       "tt": "Nhận đặt trước",
