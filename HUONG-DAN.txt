@@ -18,7 +18,10 @@ Bước 1. Vào https://app.pagescms.org, bấm "Sign in with GitHub",
 Bước 2. Khi GitHub hỏi cài ứng dụng Pages CMS: chọn bepnhason-vanninh,
         chọn "Only select repositories", chọn kho bepnhason-vanninh.github.io,
         rồi bấm Install.
-Bước 3. Mở link "Chỗ sửa thực đơn" ở đầu trang này, bấm "Thực đơn".
+Bước 3. Mở link "Chỗ sửa thực đơn" ở đầu trang này, bấm "Thực đơn (thêm, sửa món)".
+Bước 4. Giấu email: mở https://github.com/settings/emails, bật
+        "Keep my email addresses private". Chưa bật thì mỗi lần lưu, GitHub ghi
+        email thật vào lịch sử của kho, ai cũng xem được.
 
 Mời Son vào sửa chung (Son không cần tài khoản GitHub):
   - Bấm "Collaborators", bấm nút mời ở góc trên bên phải, ghi email của Son,
@@ -31,7 +34,7 @@ Không muốn cho sửa nữa thì cũng vào "Collaborators" để gỡ ra.
 -------------------------------------------------------------
 2. SỬA GIÁ, BÁO HẾT, THÊM ẢNH
 -------------------------------------------------------------
-Mở chỗ sửa thực đơn, bấm "Thực đơn", nhấn vào món cần sửa:
+Mở chỗ sửa thực đơn, bấm "Thực đơn (thêm, sửa món)", nhấn vào món cần sửa:
   - Giá:          gõ 25.000 hay 25000 đều được. Để trống thì web ghi
                   "Liên hệ báo giá". Món bán theo ký thì giá là giá 1 ký.
   - Tình trạng:   chọn Còn hàng, Nhận đặt trước hoặc Hết.
@@ -50,9 +53,13 @@ Chưa bấm Save mà lỡ thoát ra: chữ đang gõ dở còn giữ trong máy 
 -------------------------------------------------------------
 3. THÊM HOẶC BỚT MÓN
 -------------------------------------------------------------
-Thêm món: kéo xuống cuối danh sách, bấm "Add item". Có thêm một dòng tên là
-"Món mới". Nhấn vào dòng đó, ghi tên, chọn nhóm, thêm giá và ảnh, bấm "Save".
+Thêm món: bấm "Thực đơn (thêm, sửa món)", kéo xuống cuối danh sách, bấm "Add item".
+Có thêm một dòng tên là "Món mới". Nhấn vào dòng đó, ghi tên, chọn nhóm, thêm giá
+và ảnh, bấm "Save".
 Chỉ bắt buộc có tên, nhóm và tình trạng. Những ô khác để trống cũng được.
+
+Đừng thêm món ở "Kho ảnh". Chỗ đó chỉ chứa ảnh, đưa ảnh hay tạo thư mục trong đó
+thì web không có thêm món.
 
 Món gần giống món đã có: bấm dấu ba chấm ở cuối dòng món đó, chọn "Duplicate",
 rồi sửa lại dòng vừa có thêm.

@@ -3,7 +3,8 @@
 
 media:
   - name: anh
-    label: Ảnh
+    # Chỉ là chỗ chứa ảnh. Muốn thêm món thì vào Thực đơn, đưa ảnh vào đây không thành món
+    label: Kho ảnh
     icon: Image01
     input: images
     output: images
@@ -19,7 +20,7 @@ media:
 
 content:
   - name: thucdon
-    label: Thực đơn
+    label: Thực đơn (thêm, sửa món)
     icon: Dish01
     type: file
     path: thucdon.js
