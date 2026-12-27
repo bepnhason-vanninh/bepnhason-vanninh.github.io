@@ -117,12 +117,32 @@ var PRODUCTS = [
   /* ===== ĂN VẶT ===== */
   {
     id: "xoai",
-    ten: "Xoài sấy dẻo",
+    ten: "Xoài sấy dẻo bịch 250g",
     nhom: "Ăn vặt",
     gia: null,
-    donvi: "",
+    donvi: "bịch",
     tt: "Còn hàng",
     anh: "images/xoai.jpg",
+    mota: "Bán sỉ và lẻ"
+  },
+  {
+    id: "xoai500",
+    ten: "Xoài sấy dẻo bịch 500g",
+    nhom: "Ăn vặt",
+    gia: null,
+    donvi: "bịch",
+    tt: "Còn hàng",
+    anh: "images/xoai500.jpg",
+    mota: "Bán sỉ và lẻ"
+  },
+  {
+    id: "xoaihop500",
+    ten: "Xoài sấy dẻo hộp 500g",
+    nhom: "Ăn vặt",
+    gia: null,
+    donvi: "hộp",
+    tt: "Còn hàng",
+    anh: "images/xoaihop500.jpg",
     mota: "Bán sỉ và lẻ"
   },
   {
@@ -134,6 +154,16 @@ var PRODUCTS = [
     tt: "Còn hàng",
     anh: "images/khoaimi.jpg",
     mota: ""
+  },
+  {
+    id: "khoaimicotdua",
+    ten: "Khoai mì cốt dừa",
+    nhom: "Ăn vặt",
+    gia: null,
+    donvi: "hộp",
+    tt: "Còn hàng",
+    anh: "images/khoaimicotdua.jpg",
+    mota: "Rắc dừa nạo"
   },
 
   /* ===== HẢI SẢN ===== */
@@ -177,6 +207,36 @@ var PRODUCTS = [
     donvi: "",
     tt: "Còn hàng",
     anh: "images/trung.jpg",
+    mota: ""
+  },
+  {
+    id: "botnghe",
+    ten: "Bột nghệ",
+    nhom: "Nhà làm",
+    gia: null,
+    donvi: "",
+    tt: "Còn hàng",
+    anh: "images/botnghe.jpg",
+    mota: ""
+  },
+  {
+    id: "botsanday",
+    ten: "Bột sắn dây",
+    nhom: "Nhà làm",
+    gia: null,
+    donvi: "",
+    tt: "Còn hàng",
+    anh: "images/botsanday.jpg",
+    mota: ""
+  },
+  {
+    id: "matong",
+    ten: "Mật ong",
+    nhom: "Nhà làm",
+    gia: null,
+    donvi: "",
+    tt: "Còn hàng",
+    anh: "images/matong.jpg",
     mota: ""
   },
 

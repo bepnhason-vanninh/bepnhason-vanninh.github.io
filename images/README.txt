@@ -11,11 +11,14 @@ QUY TẮC ĐẶT TÊN
     Ví dụ sai:   CheCom.jpg   checom.JPG   checom.png   che com.jpg
   - Trên hosting, chữ hoa và chữ thường khác nhau. Sai một chữ là ảnh không hiện.
 
-ĐÃ CÓ / CÒN THIẾU (cập nhật 25/12/2026)
-  Đã có: hero.jpg, hero-bg.jpg và đủ 20 ảnh món.
+ĐÃ CÓ / CÒN THIẾU (cập nhật 27/12/2026)
+  Đã có: hero.jpg, hero-bg.jpg và 23 trong 26 ảnh món.
          gioqua.jpg đang dùng tạm ảnh giỏ mã 38. Có ảnh mẫu giỏ khác thì
          chép đè lên gioqua.jpg.
-  Còn thiếu: cauchuyen.jpg (ảnh câu chuyện), share.jpg (ảnh chia sẻ Facebook).
+         xoai500.jpg và xoaihop500.jpg đang dùng tạm ảnh của xoai.jpg (ảnh
+         chụp bịch). Có ảnh riêng thì chép đè lên đúng tên đó.
+  Còn thiếu: botnghe.jpg, botsanday.jpg, matong.jpg (3 món mới thêm),
+             cauchuyen.jpg (ảnh câu chuyện), share.jpg (ảnh chia sẻ Facebook).
 
 KÍCH THƯỚC NÊN DÙNG
   - Ảnh món: vuông, khoảng 800 x 800, dưới 200KB.
@@ -23,7 +26,7 @@ KÍCH THƯỚC NÊN DÙNG
   - Ảnh to quá thì nén bớt (ví dụ ở squoosh.app hoặc tinypng.com) cho web nhẹ.
 
 
-1. ẢNH MÓN (20 món)
+1. ẢNH MÓN (26 món)
 -------------------
   CHÈ VÀ XÔI:
     checom.jpg        Chè cốm hạt sen
@@ -33,8 +36,11 @@ KÍCH THƯỚC NÊN DÙNG
     xoicom.jpg        Xôi cốm hạt sen
 
   ĂN VẶT:
-    xoai.jpg          Xoài sấy dẻo
+    xoai.jpg          Xoài sấy dẻo bịch 250g
+    xoai500.jpg       Xoài sấy dẻo bịch 500g
+    xoaihop500.jpg    Xoài sấy dẻo hộp 500g
     khoaimi.jpg       Khoai mì cốt dừa lá dứa
+    khoaimicotdua.jpg Khoai mì cốt dừa (hộp, rắc dừa nạo)
 
   HẢI SẢN:
     cachem.jpg        Lườn cá chẽm tẩm gia vị
@@ -43,6 +49,9 @@ KÍCH THƯỚC NÊN DÙNG
   NHÀ LÀM:
     daudua.jpg        Dầu dừa rang củi
     trung.jpg         Trứng gà ta thả vườn
+    botnghe.jpg       Bột nghệ
+    botsanday.jpg     Bột sắn dây
+    matong.jpg        Mật ong
 
   HÀNG TẾT:
     gioqua.jpg        Giỏ quà Tết
