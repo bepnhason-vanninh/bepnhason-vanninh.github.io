@@ -1,0 +1,77 @@
+name: Thu nhỏ ảnh
+
+# Ảnh chụp bằng điện thoại thường nặng vài MB, web mở rất chậm.
+# Mỗi khi có ảnh mới trong thư mục images, bước này tự chạy trên GitHub (miễn phí):
+# thu ảnh nhỏ lại, xoay ảnh cho đúng chiều, xóa vị trí chụp (GPS) lưu trong ảnh.
+# Ảnh đã nhỏ sẵn thì để nguyên.
+
+on:
+  push:
+    branches: [main]
+    paths: ['images/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write # lưu lại ảnh đã thu nhỏ
+  pages: write # báo web cập nhật
+
+concurrency:
+  group: thu-nho-anh
+
+jobs:
+  thu-nho:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cài công cụ xử lý ảnh
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends imagemagick
+
+      - name: Thu nhỏ ảnh
+        run: |
+          shopt -s nullglob nocaseglob
+          for f in images/*.jpg images/*.jpeg images/*.png images/*.webp; do
+            case "$f" in
+              images/hero-bg.jpg | images/cauchuyen.jpg | images/share.jpg) max=1600 ;;
+              *) max=1200 ;;
+            esac
+            IFS='|' read -r rong cao chieu gps chatluong kieu < <(
+              identify -format '%w|%h|%[EXIF:Orientation]|%[EXIF:GPSLatitude]|%Q|%m\n' "$f" 2>/dev/null
+            ) || true
+            if [ -z "$rong" ]; then echo "::warning::Không đọc được $f, bỏ qua"; continue; fi
+            nang=$(stat -c %s "$f")
+            can=
+            [ "$rong" -gt "$max" ] || [ "$cao" -gt "$max" ] && can="to ${rong}x${cao}"
+            [ -n "$chieu" ] && [ "$chieu" != 1 ] && can="$can, bị xoay"
+            [ -n "$gps" ] && can="$can, có vị trí chụp"
+            [ "$kieu" = JPEG ] && [ "$nang" -gt 500000 ] && [ "$chatluong" -gt 85 ] && can="$can, nặng"
+            [ -n "$can" ] || continue
+            if mogrify -auto-orient -resize "${max}x${max}>" +profile '!icc,*' -sampling-factor 4:2:0 -interlace Plane -quality 82 "$f"; then
+              echo "$f (${can#, }): $((nang / 1024)) KB -> $(($(stat -c %s "$f") / 1024)) KB"
+            else
+              echo "::warning::Không thu nhỏ được $f, để nguyên"
+              git checkout -- "$f"
+            fi
+          done
+
+      - name: Lưu lại và báo web cập nhật
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add images
+          if git diff --cached --quiet; then echo "Không có ảnh nào cần thu nhỏ."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Thu nhỏ ảnh tự động'
+          # Có người vừa lưu thực đơn cùng lúc thì lấy bản mới về rồi đẩy lại
+          for lan in 1 2 3 4 5; do
+            git push -q && xong=1 && break
+            git pull -q --rebase || git rebase --abort || true
+            sleep 3
+          done
+          [ -n "$xong" ]
+          # GitHub không tự cập nhật web khi chính bước này lưu file, nên phải gọi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
