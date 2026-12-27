@@ -9,6 +9,7 @@
    - Bỏ giá:      gia: 25000       ->  gia: null      (web hiện "Liên hệ báo giá")
    - Báo hết:     tt: "Còn hàng"   ->  tt: "Hết"
    - Có lại:      tt: "Hết"        ->  tt: "Còn hàng"  hoặc  tt: "Nhận đặt trước"
+   - Giới thiệu:  sửa chữ trong  gioithieu: "..."  (hiện khi khách nhấn vào món)
    - Thêm món:    chép nguyên một khối { ... }, dán ngay dưới khối cuối,
                   rồi đổi id, ten, gia... id viết liền, không dấu, chữ thường,
                   không trùng với món khác. Ảnh món mới: images/<id>.jpg
@@ -55,6 +56,8 @@ var NHOM = ["Chè và xôi", "Ăn vặt", "Hải sản", "Nhà làm", "Hàng T�
    tt    : một trong ba chữ  "Còn hàng"  "Nhận đặt trước"  "Hết"
    anh   : đường dẫn ảnh, để nguyên images/<id>.jpg
    mota  : mô tả ngắn, có thể để trống ""
+   gioithieu : (không bắt buộc) vài câu giới thiệu, hiện khi khách nhấn vào món.
+           Bên trong đừng gõ dấu ngoặc kép ", web sẽ báo lỗi.
    giasi : (không bắt buộc) giá khi đặt nhiều, ví dụ
            giasi: [ { tu: 5, gia: 590000 }, { tu: 10, gia: 580000 } ]
            nghĩa là từ 5 cái giá 590.000đ mỗi cái, từ 10 cái giá 580.000đ.
@@ -71,7 +74,8 @@ var PRODUCTS = [
     donvi: "ký",
     tt: "Nhận đặt trước",
     anh: "images/checom.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Cốm xanh nấu chè với hạt sen và đậu xanh, chan nước cốt dừa. Hợp ăn tráng miệng, đãi khách hoặc cúng rằm, mùng một."
   },
   {
     id: "troinuoc",
@@ -81,7 +85,8 @@ var PRODUCTS = [
     donvi: "ký",
     tt: "Nhận đặt trước",
     anh: "images/troinuoc.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Viên nếp dẻo thả trong nước đường, rắc nhiều mè rang. Ăn lúc còn ấm là ngon nhất."
   },
   {
     id: "chebap",
@@ -91,7 +96,8 @@ var PRODUCTS = [
     donvi: "ký",
     tt: "Nhận đặt trước",
     anh: "images/chebap.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Hạt bắp nấu chè sánh, trên mặt là lớp nước cốt dừa trắng. Trộn đều rồi ăn, để ấm hay để lạnh đều được."
   },
   {
     id: "khoaideo",
@@ -101,7 +107,8 @@ var PRODUCTS = [
     donvi: "ly",
     tt: "Nhận đặt trước",
     anh: "images/khoaideo.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Khoai vo viên dẻo nhiều màu, nấu chung với bột báng và dừa sợi. Bán sẵn từng ly, nhận về là ăn được ngay."
   },
   {
     id: "xoicom",
@@ -111,7 +118,8 @@ var PRODUCTS = [
     donvi: "ký",
     tt: "Nhận đặt trước",
     anh: "images/xoicom.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Xôi nấu từ cốm xanh, trộn dừa nạo, xếp hạt sen trên mặt. Dùng ăn sáng, đãi khách hay bày mâm cúng đều được."
   },
 
   /* ===== ĂN VẶT ===== */
@@ -123,7 +131,8 @@ var PRODUCTS = [
     donvi: "bịch",
     tt: "Còn hàng",
     anh: "images/xoai.jpg",
-    mota: "Bán sỉ và lẻ"
+    mota: "Bán sỉ và lẻ",
+    gioithieu: "Xoài sấy dẻo để nguyên miếng lớn. Bịch có khóa kéo, ăn chưa hết thì kéo lại cất. Loại 250g hợp ăn thử hoặc mang theo đi chơi."
   },
   {
     id: "xoai500",
@@ -133,7 +142,8 @@ var PRODUCTS = [
     donvi: "bịch",
     tt: "Còn hàng",
     anh: "images/xoai500.jpg",
-    mota: "Bán sỉ và lẻ"
+    mota: "Bán sỉ và lẻ",
+    gioithieu: "Xoài sấy dẻo để nguyên miếng lớn. Bịch có khóa kéo, ăn chưa hết thì kéo lại cất. Loại 500g đủ cho cả nhà."
   },
   {
     id: "xoaihop500",
@@ -143,7 +153,8 @@ var PRODUCTS = [
     donvi: "hộp",
     tt: "Còn hàng",
     anh: "images/xoaihop500.jpg",
-    mota: "Bán sỉ và lẻ"
+    mota: "Bán sỉ và lẻ",
+    gioithieu: "Xoài sấy dẻo để nguyên miếng lớn, đựng trong hộp 500g. Tiện bày bàn tiếp khách hoặc mang đi biếu."
   },
   {
     id: "khoaimi",
@@ -153,7 +164,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Còn hàng",
     anh: "images/khoaimi.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Khoai mì nấu mềm với nước cốt dừa và lá dứa, thơm mùi lá. Ăn vặt buổi xế hay ăn sáng đều hợp."
   },
   {
     id: "khoaimicotdua",
@@ -163,7 +175,8 @@ var PRODUCTS = [
     donvi: "hộp",
     tt: "Còn hàng",
     anh: "images/khoaimicotdua.jpg",
-    mota: "Rắc dừa nạo"
+    mota: "Rắc dừa nạo",
+    gioithieu: "Khoai mì nấu mềm, thấm nước cốt dừa, thêm lớp dừa nạo trên mặt. Đựng sẵn từng hộp, nhận về là ăn được ngay."
   },
 
   /* ===== HẢI SẢN ===== */
@@ -175,7 +188,8 @@ var PRODUCTS = [
     donvi: "ký",
     tt: "Còn hàng",
     anh: "images/cachem.jpg",
-    mota: "Mua về chiên là ăn"
+    mota: "Mua về chiên là ăn",
+    gioithieu: "Lườn cá chẽm ướp sẵn ớt, tỏi và gia vị. Chiên vàng hai mặt, ăn với cơm nóng hoặc cuốn bánh tráng rau sống."
   },
   {
     id: "ochuong",
@@ -185,7 +199,8 @@ var PRODUCTS = [
     donvi: "ký",
     tt: "Còn hàng",
     anh: "images/ochuong.jpg",
-    mota: "Nhắn trước số ký và size"
+    mota: "Nhắn trước số ký và size",
+    gioithieu: "Ốc hương vỏ đốm nâu, thịt giòn. Đem luộc, hấp sả hay rang muối ớt đều ngon."
   },
 
   /* ===== NHÀ LÀM ===== */
@@ -197,7 +212,8 @@ var PRODUCTS = [
     donvi: "chai",
     tt: "Còn hàng",
     anh: "images/daudua.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Dầu dừa rang trên bếp củi rồi đóng chai. Dùng chiên xào, trộn gỏi hoặc ủ tóc. Trời lạnh dầu có thể đông trắng lại, để chỗ ấm là tan."
   },
   {
     id: "trung",
@@ -207,7 +223,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Còn hàng",
     anh: "images/trung.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Trứng của gà ta nuôi thả vườn. Luộc, chiên, kho thịt hay làm bánh đều được."
   },
   {
     id: "botnghe",
@@ -217,7 +234,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Còn hàng",
     anh: "images/botnghe.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Nghệ xay thành bột, dùng ướp cá, kho thịt, nấu cà ri cho thơm và lên màu vàng. Đậy kín, để chỗ khô."
   },
   {
     id: "botsanday",
@@ -227,7 +245,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Còn hàng",
     anh: "images/botsanday.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Khuấy với nước và chút đường để uống, hoặc quấy chín thành chè. Nấu chè cho thêm một ít thì nước chè sánh lại."
   },
   {
     id: "matong",
@@ -237,7 +256,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Còn hàng",
     anh: "images/matong.jpg",
-    mota: ""
+    mota: "",
+    gioithieu: "Pha nước ấm, pha trà hoặc ướp đồ nướng đều được. Đậy kín, để chỗ mát, không cần cất tủ lạnh."
   },
 
   /* ===== HÀNG TẾT ===== */
@@ -249,7 +269,8 @@ var PRODUCTS = [
     donvi: "giỏ",
     tt: "Nhận đặt trước",
     anh: "images/gioqua.jpg",
-    mota: "Nhiều mẫu"
+    mota: "Nhiều mẫu",
+    gioithieu: "Giỏ quà gói sẵn để biếu ông bà, họ hàng hay đối tác dịp Tết. Bạn nhắn Zalo để hỏi mẫu và giá."
   },
   {
     id: "gioqua38",
@@ -260,6 +281,7 @@ var PRODUCTS = [
     tt: "Nhận đặt trước",
     anh: "images/gioqua38.jpg",
     mota: "13 món, màu vàng gold",
+    gioithieu: "Giỏ quà Tết xếp sẵn, trong giỏ có cà phê, xoài sấy, bánh, kẹo. Hợp biếu gia đình hoặc đối tác.",
     // Giá sỉ: đặt từ "tu" giỏ trở lên thì mỗi giỏ tính giá "gia"
     giasi: [
       { tu: 5, gia: 590000 },
@@ -275,7 +297,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Nhận đặt trước",
     anh: "images/camoi.jpg",
-    mota: "Báo giá theo size"
+    mota: "Báo giá theo size",
+    gioithieu: "Cá mối khô xẻ đôi, tẩm sẵn ớt và gia vị. Chiên hoặc nướng, ăn với cơm hay nhâm nhi ngày Tết."
   },
   {
     id: "cachivang",
@@ -285,7 +308,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Nhận đặt trước",
     anh: "images/cachivang.jpg",
-    mota: "Báo giá theo size"
+    mota: "Báo giá theo size",
+    gioithieu: "Cá chỉ vàng khô xẻ đôi, tẩm ớt và gia vị. Nướng hoặc chiên nhỏ lửa cho giòn, chấm tương ớt."
   },
   {
     id: "caboda",
@@ -295,7 +319,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Nhận đặt trước",
     anh: "images/caboda.jpg",
-    mota: "Báo giá theo size"
+    mota: "Báo giá theo size",
+    gioithieu: "Khô cá bò da ép thành miếng lớn. Nướng lên cho thơm rồi xé nhỏ, chấm tương ớt."
   },
   {
     id: "mucrim",
@@ -305,7 +330,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Nhận đặt trước",
     anh: "images/mucrim.jpg",
-    mota: "Báo giá theo size"
+    mota: "Báo giá theo size",
+    gioithieu: "Mực rim với me và ớt, vị chua ngọt, cay cay. Ăn liền, không cần nấu lại."
   },
   {
     id: "mucdua",
@@ -315,7 +341,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Nhận đặt trước",
     anh: "images/mucdua.jpg",
-    mota: "Báo giá theo size"
+    mota: "Báo giá theo size",
+    gioithieu: "Mực nguyên con hấp nước dừa rồi phơi khô. Nướng sơ là ăn, hợp nhâm nhi hoặc mang biếu."
   },
   {
     id: "muccan",
@@ -325,7 +352,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Nhận đặt trước",
     anh: "images/muccan.jpg",
-    mota: "Báo giá theo size"
+    mota: "Báo giá theo size",
+    gioithieu: "Mực cán mỏng, tẩm gia vị, xếp sẵn trong hộp. Nướng sơ cho thơm rồi xé nhỏ ăn."
   },
   {
     id: "muckho",
@@ -335,7 +363,8 @@ var PRODUCTS = [
     donvi: "",
     tt: "Nhận đặt trước",
     anh: "images/muckho.jpg",
-    mota: "Báo giá theo size"
+    mota: "Báo giá theo size",
+    gioithieu: "Mực khô nguyên con, còn râu. Nướng than hoặc nướng cồn, xé nhỏ chấm tương ớt."
   }
 
   /* Món mới dán ở đây. Nhớ thêm dấu phẩy sau dấu } của món ngay phía trên. */

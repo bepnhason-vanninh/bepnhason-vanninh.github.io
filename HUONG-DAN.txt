@@ -67,11 +67,20 @@ Chỉ dùng một trong ba chữ: "Còn hàng"   "Nhận đặt trước"   "H�
 4. THÊM HOẶC BỚT MÓN
 -------------------------------------------------------------
 Thêm món: chép nguyên một khối từ dấu { tới dấu }, dán xuống dưới món cuối cùng,
-nhớ có dấu phẩy giữa hai khối, rồi đổi id, ten, nhom, gia, donvi, tt, anh, mota.
+nhớ có dấu phẩy giữa hai khối, rồi đổi id, ten, nhom, gia, donvi, tt, anh, mota,
+gioithieu.
   - id viết liền, không dấu, chữ thường, không trùng món khác (ví dụ "banhtet").
   - nhom ghi giống một tên trong danh sách NHOM để món vào đúng tab.
   - anh ghi "images/<id>.jpg", ví dụ "images/banhtet.jpg".
 Bớt món: xóa nguyên khối { ... } của món đó, kể cả dấu phẩy ngay sau nó.
+
+Giới thiệu món: khách nhấn vào một món thì hiện ảnh lớn, giá và đoạn giới thiệu.
+Sửa chữ ở dòng gioithieu của món đó, ví dụ:
+    gioithieu: "Khoai mì nấu mềm, thấm nước cốt dừa, thêm lớp dừa nạo trên mặt.",
+Bên trong đừng gõ dấu ngoặc kép ". Món không có dòng này thì chỉ hiện ảnh và giá.
+
+Gửi khách link thẳng tới một món: ghi thêm #mon-<id> sau địa chỉ web, ví dụ
+    https://bepnhason-vanninh.github.io/#mon-khoaimicotdua
 
 Đổi món gợi ý ở phần Đặt món: sửa danh sách goiy trong SHOP (ghi id món).
 Đổi số điện thoại: sửa sdt trong SHOP. Mọi nút Gọi và nút Zalo trên web lấy số này.

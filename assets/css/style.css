@@ -653,6 +653,7 @@ h2 span {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -708,6 +709,45 @@ h2 span {
   line-height: 1.3;
 }
 
+/* Nhấn đâu trong ô món cũng mở chi tiết, trừ phần nút đặt */
+.open-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .open-link:hover {
+    color: var(--red);
+  }
+}
+
+.open-link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radius);
+}
+
+.open-link:focus-visible {
+  outline: none;
+}
+
+.open-link:focus-visible::after {
+  outline: 3px solid #1f1f24;
+  outline-offset: 2px;
+}
+
+.card-more {
+  margin: -4px 0 10px;
+  color: var(--red);
+  font-size: 16px;
+  line-height: 1.4;
+  text-decoration: underline;
+}
+
 .card-desc {
   margin: 0 0 6px;
   color: var(--muted);
@@ -745,6 +785,8 @@ h2 span {
 }
 
 .card-action {
+  position: relative;
+  z-index: 1;
   width: 100%;
 }
 
@@ -1101,6 +1143,7 @@ h2 span {
 }
 
 .sg-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1127,6 +1170,8 @@ h2 span {
 }
 
 .btn-add-sm {
+  position: relative;
+  z-index: 1;
   flex: none;
   padding: 8px 14px;
 }
@@ -1485,6 +1530,214 @@ a.contact:hover .contact-title {
   100% { transform: scale(1); }
 }
 
+/* ---------- Chi tiết món ---------- */
+html.is-detail-open {
+  overflow: hidden;
+}
+
+.detail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 65; /* trên thanh cuối màn hình, dưới thông báo nhỏ */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.detail-shade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(20, 20, 24, .62);
+  animation: detail-fade .2s ease;
+}
+
+.detail-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92%;
+  overflow: hidden;
+  border-radius: 22px 22px 0 0;
+  background: #fff;
+  animation: detail-rise .25s ease;
+}
+
+.detail-box:focus {
+  outline: none;
+}
+
+@keyframes detail-fade {
+  from { opacity: 0; }
+}
+
+@keyframes detail-rise {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+.detail-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--head);
+  cursor: pointer;
+}
+
+.detail-close svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.detail-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.detail-photo {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #35353c 0, #222227 70%, #1c1c20 100%);
+}
+
+.detail-photo::before {
+  content: "";
+  display: block;
+  padding-top: 75%;
+}
+
+.detail-noimg,
+.detail-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.detail-noimg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14%;
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.detail-img {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity .35s;
+}
+
+.detail-img.is-loaded {
+  opacity: 1;
+}
+
+.detail-text {
+  padding: 16px 16px 18px;
+}
+
+.detail-text .tt {
+  margin-bottom: 4px;
+}
+
+.detail-name {
+  margin: 0;
+  font-size: 40px;
+}
+
+.detail-price {
+  margin: 4px 0 6px;
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.detail-price .per {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.detail-text .card-tiers {
+  margin: 0 0 8px;
+}
+
+.detail-line {
+  margin: 0;
+  color: var(--muted);
+}
+
+.detail-h {
+  margin: 14px 0 4px;
+  color: var(--head);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.detail-intro {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.detail-action {
+  position: -webkit-sticky;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.detail-action .btn-add {
+  min-height: 52px;
+  font-size: 17px;
+}
+
+.detail-action .stepper,
+.detail-action a.btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.detail-action a.btn {
+  padding: 10px 12px;
+}
+
 /* ---------- Thông báo nhỏ ---------- */
 .toast {
   position: fixed;
@@ -1603,6 +1856,39 @@ a.contact:hover .contact-title {
 
   .story-text {
     flex: 1 1 50%;
+  }
+
+  .detail {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .detail-box {
+    max-width: 880px;
+    max-height: 100%;
+    border-radius: 22px;
+  }
+
+  .detail-scroll {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+  }
+
+  .detail-photo {
+    grid-row: 1 / span 2;
+  }
+
+  .detail-photo::before {
+    padding-top: 100%;
+  }
+
+  .detail-text {
+    padding: 28px 24px 18px;
+  }
+
+  .detail-action {
+    padding: 14px 24px 20px;
   }
 }
 

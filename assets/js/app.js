@@ -142,7 +142,8 @@
       donvi: str(r.donvi),
       tt: parseTT(r.tt),
       anh: str(r.anh) || ('images/' + id + '.jpg'),
-      mota: str(r.mota)
+      mota: str(r.mota),
+      gioithieu: str(r.gioithieu)
     };
     p.kg = isKg(p.donvi);
     p.giasi = parseGiasi(r.giasi, p.gia);
@@ -202,6 +203,12 @@
     copyLabel: $('#copyLabel'),
     copyText: $('#copyText'),
     copyAgain: $('#copyAgain'),
+    detail: $('#detail'),
+    detailBox: $('#detailBox'),
+    detailScroll: $('#detailScroll'),
+    detailPhoto: $('#detailPhoto'),
+    detailText: $('#detailText'),
+    detailAction: $('#detailAction'),
     toast: $('#toast'),
     mbarCart: $('.mbar-cart')
   };
@@ -309,6 +316,7 @@
 
   function afterChange() {
     refreshMenuActions();
+    renderDetailAction();
     renderCart();
     renderSuggest();
     updateCounts();
@@ -317,17 +325,27 @@
     hideCopyResult();
   }
 
-  /* ---------- Vẽ đĩa tròn ---------- */
+  /* ---------- Vẽ ảnh món và đĩa tròn ---------- */
+  // Ảnh đã biết là thiếu thì bỏ qua, chữ tên món phía sau hiện ra
+  function imgHtml(p, cls, alt, attrs) {
+    if (!p.anh || imgState[p.anh] === 'fail') return '';
+    return '<img class="' + cls + (imgState[p.anh] === 'ok' ? ' is-loaded' : '') + '"' +
+      ' src="' + esc(p.anh) + '" alt="' + esc(alt) + '" ' + attrs + ' decoding="async"' +
+      ' data-img="' + esc(p.anh) + '" onload="BNS_IMG(this,1)" onerror="BNS_IMG(this,0)">';
+  }
+
   function plateHtml(p, size) {
     var label = size === 'sm' ? firstWord(p.ten) : p.ten;
-    var h = '<div class="plate plate-' + size + '" aria-hidden="true">' +
-      '<span class="plate-name">' + esc(label) + '</span>';
-    if (p.anh && imgState[p.anh] !== 'fail') {
-      h += '<img class="plate-img' + (imgState[p.anh] === 'ok' ? ' is-loaded' : '') + '"' +
-        ' src="' + esc(p.anh) + '" alt="" width="400" height="400" loading="lazy" decoding="async"' +
-        ' data-img="' + esc(p.anh) + '" onload="BNS_IMG(this,1)" onerror="BNS_IMG(this,0)">';
-    }
-    return h + '</div>';
+    return '<div class="plate plate-' + size + '" aria-hidden="true">' +
+      '<span class="plate-name">' + esc(label) + '</span>' +
+      imgHtml(p, 'plate-img', '', 'width="400" height="400" loading="lazy"') +
+      '</div>';
+  }
+
+  // Tên món, nhấn vào thì mở chi tiết. CSS kéo vùng nhấn rộng ra cả ô món.
+  function nameLink(p) {
+    return '<a class="open-link" href="#mon-' + esc(encodeURIComponent(p.id)) + '" data-open="' + esc(p.id) + '">' +
+      esc(p.ten) + '</a>';
   }
 
   function ttClass(tt) {
@@ -344,6 +362,13 @@
   function priceText(p) {
     if (p.gia === null) return 'Liên hệ báo giá';
     return fmtMoney(p.gia) + (p.donvi ? ' / ' + p.donvi : '');
+  }
+
+  function tiersHtml(p) {
+    if (!p.giasi.length) return '';
+    return '<ul class="card-tiers">' + p.giasi.map(function (b) {
+      return '<li>Từ ' + b.tu + (p.donvi ? ' ' + esc(p.donvi) : '') + ': ' + fmtMoney(b.gia) + '</li>';
+    }).join('') + '</ul>';
   }
 
   function stepperHtml(p, q, scope) {
@@ -368,27 +393,26 @@
     }).join('');
   }
 
-  function actionHtml(p) {
+  function actionHtml(p, scope) {
     if (p.het) return '<button class="btn btn-add" type="button" disabled>Tạm hết</button>';
     var q = qtyOf(p.id);
     if (!q) {
       return '<button class="btn btn-red btn-add" type="button" data-act="add" data-id="' + esc(p.id) + '"' +
-        ' data-scope="menu">Thêm vào đơn</button>';
+        ' data-scope="' + scope + '">Thêm vào đơn</button>';
     }
-    return stepperHtml(p, q, 'menu');
+    return stepperHtml(p, q, scope);
   }
 
   function cardHtml(p) {
     return '<article class="card' + (p.het ? ' is-out' : '') + '" data-card="' + esc(p.id) + '">' +
       plateHtml(p, 'lg') +
       '<span class="tt ' + ttClass(p.tt) + '">' + esc(p.tt) + '</span>' +
-      '<h3 class="card-name">' + esc(p.ten) + '</h3>' +
+      '<h3 class="card-name">' + nameLink(p) + '</h3>' +
       (p.mota ? '<p class="card-desc">' + esc(p.mota) + '</p>' : '') +
       '<p class="card-price' + (p.gia === null ? ' is-ask' : '') + '">' + priceHtml(p) + '</p>' +
-      (p.giasi.length ? '<ul class="card-tiers">' + p.giasi.map(function (b) {
-        return '<li>Từ ' + b.tu + (p.donvi ? ' ' + esc(p.donvi) : '') + ': ' + fmtMoney(b.gia) + '</li>';
-      }).join('') + '</ul>' : '') +
-      '<div class="card-action" data-action-for="' + esc(p.id) + '">' + actionHtml(p) + '</div>' +
+      tiersHtml(p) +
+      '<p class="card-more" aria-hidden="true">Xem chi tiết</p>' +
+      '<div class="card-action" data-action-for="' + esc(p.id) + '">' + actionHtml(p, 'menu') + '</div>' +
       '</article>';
   }
 
@@ -404,7 +428,7 @@
   function refreshMenuActions() {
     $$('[data-action-for]', el.grid).forEach(function (box) {
       var p = byId[box.getAttribute('data-action-for')];
-      if (p) box.innerHTML = actionHtml(p);
+      if (p) box.innerHTML = actionHtml(p, 'menu');
     });
   }
 
@@ -419,6 +443,81 @@
 
   function cssEsc(v) {
     return window.CSS && CSS.escape ? CSS.escape(v) : String(v).replace(/["\\]/g, '\\$&');
+  }
+
+  /* ---------- Chi tiết món ----------
+     Mỗi món có địa chỉ riêng: #mon-<id>. Nhờ vậy nút Lùi của điện thoại đóng
+     chi tiết chứ không thoát trang, và gửi link thẳng tới một món được. */
+  var detailId = '';          // món đang mở, '' là đang đóng
+  var detailOpener = null;    // chỗ khách vừa nhấn, đóng lại thì trả về đó
+  var detailFromPage = false; // mở từ trong trang (không phải từ link gửi tới)
+
+  function hashId() {
+    var m = /^#mon-(.+)$/.exec(location.hash);
+    if (!m) return '';
+    try { return decodeURIComponent(m[1]); } catch (e) { return ''; }
+  }
+
+  function syncDetail() {
+    var id = hashId();
+    if (id && Object.prototype.hasOwnProperty.call(byId, id)) openDetail(byId[id]);
+    else closeDetail();
+  }
+
+  function renderDetailAction() {
+    var p = byId[detailId];
+    if (!p) return;
+    el.detailAction.innerHTML = actionHtml(p, 'detail') +
+      (qtyOf(p.id) ? '<a class="btn btn-red" href="#datmon" data-detail-order>Xem đơn (' + cart.length + ' món)</a>' : '');
+  }
+
+  function openDetail(p) {
+    if (detailId === p.id) return;
+    detailId = p.id;
+    el.detailPhoto.innerHTML = '<span class="detail-noimg" aria-hidden="true">' + esc(p.ten) + '</span>' +
+      imgHtml(p, 'detail-img', p.ten, 'width="800" height="800"');
+    el.detailText.innerHTML =
+      '<span class="tt ' + ttClass(p.tt) + '">' + esc(p.tt) + '</span>' +
+      '<h2 class="detail-name" id="detailName">' + esc(p.ten) + '</h2>' +
+      '<p class="detail-price">' + priceHtml(p) + '</p>' +
+      tiersHtml(p) +
+      (p.mota ? '<p class="detail-line">' + esc(p.mota) + '</p>' : '') +
+      (p.donvi ? '<p class="detail-line">Bán theo ' + esc(p.donvi) + (p.kg ? ', đặt được nửa ký' : '') + '</p>' : '') +
+      (p.gioithieu ? '<h3 class="detail-h">Giới thiệu</h3><p class="detail-intro">' + esc(p.gioithieu) + '</p>' : '');
+    renderDetailAction();
+    el.detail.hidden = false;
+    lockBehind(true);
+    el.detailScroll.scrollTop = 0;
+    focusEl(el.detailBox);
+  }
+
+  function closeDetail() {
+    if (!detailId) return;
+    var id = detailId;
+    detailId = '';
+    detailFromPage = false;
+    el.detail.hidden = true;
+    lockBehind(false);
+    focusEl(detailOpener && document.contains(detailOpener) ? detailOpener : $('[data-open="' + cssEsc(id) + '"]'));
+    detailOpener = null;
+  }
+
+  // Khách bấm đóng: trả địa chỉ trang về như trước khi mở
+  function dismissDetail() {
+    if (!detailId) return;
+    var goBack = detailFromPage;
+    closeDetail();
+    if (goBack) { history.back(); return; }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* bỏ qua */ }
+  }
+
+  // Khóa phần trang phía sau khi đang xem chi tiết
+  function lockBehind(on) {
+    var root = document.documentElement;
+    var bar = window.innerWidth - root.clientWidth; // bề rộng thanh cuộn trên máy tính
+    root.style.paddingRight = on && bar > 0 ? bar + 'px' : '';
+    root.classList.toggle('is-detail-open', on);
+    $$('.skip-link, .topbar, main, .footer, .mbar').forEach(function (n) { n.inert = on; });
   }
 
   /* ---------- Đơn của bạn ---------- */
@@ -483,7 +582,7 @@
     return '<li class="sg-item">' +
       plateHtml(p, 'sm') +
       '<div class="sg-info">' +
-      '<p class="sg-name">' + esc(p.ten) + '</p>' +
+      '<p class="sg-name">' + nameLink(p) + '</p>' +
       '<p class="sg-price">' + esc(priceText(p)) + '</p>' +
       '</div>' +
       '<button class="btn btn-red btn-add-sm" type="button" data-act="add" data-id="' + esc(p.id) + '"' +
@@ -558,7 +657,7 @@
       focusEl($('[data-act="add"]', el.sgList) || el.search);
       return;
     }
-    var root = scope === 'menu' ? el.grid : el.cartList;
+    var root = scope === 'menu' ? el.grid : scope === 'detail' ? el.detailAction : el.cartList;
     var prefs = act === 'add' ? ['inc', 'add'] : act === 'inc' ? ['inc', 'dec'] : ['dec', 'add'];
     for (var i = 0; i < prefs.length; i++) {
       var b = $('[data-id="' + cssEsc(id) + '"][data-act="' + prefs[i] + '"]', root);
@@ -851,6 +950,23 @@
         return;
       }
 
+      var open = t.closest('[data-open]');
+      if (open) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // khách mở thẻ mới
+        detailOpener = open;
+        if (hashId() === open.getAttribute('data-open')) { e.preventDefault(); syncDetail(); }
+        else detailFromPage = true; // trình duyệt đổi địa chỉ, rồi hashchange mở chi tiết
+        return;
+      }
+      if (t.closest('[data-detail-close]')) { dismissDetail(); return; }
+      if (t.closest('[data-detail-order]')) {
+        // Thay địa chỉ món bằng #datmon, để bấm Lùi thì về lại thực đơn
+        e.preventDefault();
+        closeDetail();
+        location.replace('#datmon');
+        return;
+      }
+
       var tab = t.closest('[data-group]');
       if (tab && el.tabs.contains(tab)) {
         setGroup(tab.getAttribute('data-group'), true);
@@ -881,7 +997,10 @@
       setNav(el.navToggle.getAttribute('aria-expanded') !== 'true');
     });
 
+    window.addEventListener('hashchange', syncDetail);
+
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && detailId) { dismissDetail(); return; }
       if (e.key === 'Escape' && el.nav.classList.contains('is-open')) {
         setNav(false);
         focusEl(el.navToggle);
@@ -947,6 +1066,7 @@
   renderSuggest();
   updateCounts();
   bindEvents();
+  syncDetail(); // khách mở từ link thẳng tới một món
 
   // Dùng cho kiểm tra thử, không ảnh hưởng khách
   window.BNS = {

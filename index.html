@@ -445,6 +445,21 @@
     </a>
   </div>
 
+  <!-- ================= CHI TIẾT MÓN (mở khi khách nhấn vào một món) ================= -->
+  <div class="detail" id="detail" hidden>
+    <div class="detail-shade" data-detail-close></div>
+    <div class="detail-box" id="detailBox" role="dialog" aria-modal="true" aria-labelledby="detailName" tabindex="-1">
+      <button class="detail-close" type="button" data-detail-close aria-label="Đóng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="detail-scroll" id="detailScroll">
+        <div class="detail-photo" id="detailPhoto"></div>
+        <div class="detail-text" id="detailText"></div>
+        <div class="detail-action" id="detailAction"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </body>
