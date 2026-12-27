@@ -17,7 +17,7 @@ Bước tự thu nhỏ ảnh chạy trên GitHub sau mỗi lần có ảnh mới
 1200 điểm được thu lại, xoay đúng chiều và xóa vị trí chụp.
 
 Cập nhật 27/12/2026:
-  - Chưa có ảnh: Bột nghệ, Bột sắn dây, Mật ong.
+  - Chưa có ảnh: Mật ong.
   - Đang dùng tạm ảnh của món khác: Xoài sấy dẻo bịch 500g và hộp 500g (ảnh bịch
     250g), Giỏ quà Tết (ảnh giỏ mã 38).
 

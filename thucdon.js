@@ -137,6 +137,7 @@ window.THUCDON =
       "ten": "Bột nghệ",
       "tt": "Còn hàng",
       "nhom": "Nhà làm",
+      "anh": "images/botnghe.jpg",
       "gioithieu": "Nghệ xay thành bột, dùng ướp cá, kho thịt, nấu cà ri cho thơm và lên màu vàng. Đậy kín, để chỗ khô.",
       "id": "botnghe"
     },
@@ -144,6 +145,7 @@ window.THUCDON =
       "ten": "Bột sắn dây",
       "tt": "Còn hàng",
       "nhom": "Nhà làm",
+      "anh": "images/botsanday.jpg",
       "gioithieu": "Khuấy với nước và chút đường để uống, hoặc quấy chín thành chè. Nấu chè cho thêm một ít thì nước chè sánh lại.",
       "id": "botsanday"
     },
@@ -153,6 +155,14 @@ window.THUCDON =
       "nhom": "Nhà làm",
       "gioithieu": "Pha nước ấm, pha trà hoặc ướp đồ nướng đều được. Đậy kín, để chỗ mát, không cần cất tủ lạnh.",
       "id": "matong"
+    },
+    {
+      "ten": "Gà nướng",
+      "tt": "Còn hàng",
+      "nhom": "Nhà làm",
+      "anh": "images/ganuong.jpg",
+      "gioithieu": "Gà ướp gia vị, nướng trên bếp than.",
+      "id": "ganuong"
     },
     {
       "ten": "Giỏ quà Tết",
