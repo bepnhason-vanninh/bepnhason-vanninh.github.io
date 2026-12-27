@@ -1,0 +1,120 @@
+# Cấu hình của Pages CMS (app.pagescms.org), nơi sửa thực đơn bằng form.
+# File này quyết định form có những ô nào. Ngày thường không cần đụng tới.
+
+media:
+  - name: anh
+    label: Ảnh
+    icon: Image01
+    input: images
+    output: images
+    extensions: [jpg, jpeg, png, webp]
+    # Đặt tên mới cho mỗi ảnh tải lên, để không bao giờ trùng tên ảnh cũ
+    rename: random
+    commit:
+      templates:
+        create: 'Thêm ảnh (Pages CMS)'
+        update: 'Thay ảnh {filename} (Pages CMS)'
+        delete: 'Xóa ảnh {filename} (Pages CMS)'
+        rename: 'Đổi tên ảnh {oldFilename} thành {newFilename} (Pages CMS)'
+
+content:
+  - name: thucdon
+    label: Thực đơn
+    icon: Dish01
+    type: file
+    path: thucdon.js
+    format: json-frontmatter
+    # Dòng đầu và dòng cuối của thucdon.js, phải khớp từng chữ
+    delimiters: ['window.THUCDON =', ';']
+    # Không cho xóa hay đổi tên cả file
+    operations: false
+    commit:
+      templates:
+        update: 'Sửa thực đơn (Pages CMS)'
+    fields:
+      - name: mon
+        label: Các món
+        description: 'Nhấn vào một món để mở ra sửa. Thêm món: bấm **Add item** rồi nhấn vào dòng **Món mới**. Sửa xong hết thì bấm **Save** ở trên cùng.'
+        type: object
+        # Bắt buộc phải có món: lỡ file bị hỏng thì form không lưu đè thực đơn trống lên
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{fields.ten} · {fields.tt}'
+        fields:
+          - name: ten
+            label: Tên món
+            type: string
+            required: true
+            # Dòng mới hiện sẵn chữ "Món mới" cho dễ thấy, quên đổi tên thì không cho lưu
+            default: Món mới
+            pattern:
+              regex: '^(?!\s*Món mới\s*$)'
+              message: Ghi tên món vào đây, thay cho chữ "Món mới"
+          - name: gia
+            label: Giá (đồng)
+            description: 'Ví dụ: 25.000. Để trống thì web ghi "Liên hệ báo giá".'
+            type: string
+            pattern: &gia
+              regex: '^\s*[0-9]{1,3}([., ]?[0-9]{3})+\s*(đ|đồng)?\s*$'
+              message: Giá chỉ ghi số, từ 1.000 trở lên. Ví dụ 25.000
+          - name: donvi
+            label: Bán theo
+            description: 'Ví dụ: ký, bịch, hộp, chai, ly, giỏ. Để trống cũng được.'
+            type: string
+          - name: tt
+            label: Tình trạng
+            type: select
+            required: true
+            default: Còn hàng
+            options:
+              values: [Còn hàng, Nhận đặt trước, Hết]
+          - name: nhom
+            label: Nhóm
+            type: select
+            required: true
+            options:
+              placeholder: Chọn nhóm
+              values: [Chè và xôi, Ăn vặt, Hải sản, Nhà làm, Hàng Tết]
+          - name: anh
+            label: Ảnh
+            description: 'Bấm **Upload** để lấy ảnh từ máy. Chưa có ảnh thì để trống.'
+            type: image
+          - name: mota
+            label: Ghi chú ngắn
+            description: 'Một dòng hiện dưới tên món. Ví dụ: Bán sỉ và lẻ. Để trống cũng được.'
+            type: string
+          - name: gioithieu
+            label: Lời giới thiệu
+            description: Vài câu hiện ra khi khách nhấn vào món. Để trống cũng được.
+            type: text
+          - name: giasi
+            label: Giá khi mua nhiều
+            description: 'Không bán sỉ thì bỏ qua. Món phải có giá ở trên thì phần này mới chạy.'
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: 'Mua từ {fields.tu}: {fields.gia}đ mỗi cái'
+            fields:
+              - name: tu
+                label: Mua từ (số lượng)
+                type: number
+                required: true
+                options:
+                  min: 2
+              - name: gia
+                label: Giá mỗi cái (đồng)
+                type: string
+                required: true
+                pattern: *gia
+          # Mã món, web dùng cho đường dẫn riêng của từng món. Món mới để trống, web tự đặt.
+          - name: id
+            type: string
+            hidden: true
+
+settings:
+  # Ẩn trang sửa cấu hình cho gọn. Cần sửa thì sửa thẳng file này trên GitHub.
+  config: false

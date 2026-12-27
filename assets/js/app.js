@@ -1,6 +1,7 @@
 /* =====================================================================
    BẾP NHÀ SON - XỬ LÝ TRÊN TRANG
-   Không cần sửa file này. Món, giá, trạng thái nằm ở products.js.
+   Không cần sửa file này. Món, giá, trạng thái sửa bằng Pages CMS (file
+   thucdon.js). Thông tin quán nằm ở products.js.
 
    Trang này không lưu và không gửi thông tin của khách đi đâu:
    đơn chỉ nằm trong trang đang mở, khi bấm nút thì được chép vào
@@ -83,10 +84,11 @@
     }
   };
 
-  /* ---------- Đọc products.js ---------- */
-  var dataOk = !!window.SHOP && typeof window.SHOP === 'object' && Array.isArray(window.PRODUCTS);
-  var RAW_SHOP = dataOk ? window.SHOP : {};
-  var RAW_PRODUCTS = dataOk ? window.PRODUCTS : [];
+  /* ---------- Đọc products.js (thông tin quán) và thucdon.js (các món) ---------- */
+  var shopOk = !!window.SHOP && typeof window.SHOP === 'object';
+  var RAW_SHOP = shopOk ? window.SHOP : {};
+  var monOk = !!window.THUCDON && Array.isArray(window.THUCDON.mon);
+  var RAW_PRODUCTS = monOk ? window.THUCDON.mon : [];
 
   var shop = {
     ten: str(RAW_SHOP.ten) || 'Bếp Nhà Son',
@@ -97,6 +99,7 @@
     goiy: Array.isArray(RAW_SHOP.goiy) ? RAW_SHOP.goiy.map(str) : []
   };
 
+  // Giá ghi 25000 hay "25.000" đều được
   function parseGia(v) {
     if (v === null || v === undefined || v === '') return null;
     var n = typeof v === 'number' ? v : Number(String(v).replace(/[^\d]/g, ''));
@@ -127,13 +130,25 @@
 
   var products = [];
   var byId = {};
+  var idCoSan = {};
+  RAW_PRODUCTS.forEach(function (r) { if (r && str(r.id)) idCoSan[str(r.id)] = true; });
+
+  // Món thêm bằng Pages CMS không có id, món nhân đôi thì trùng id của món gốc.
+  // Cả hai trường hợp, web tự đặt id theo tên món: "Bánh tét" -> "banh-tet".
+  function taoId(ten) {
+    var goc = boDau(ten).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'mon';
+    var id = goc;
+    for (var n = 2; idCoSan[id] || byId[id]; n++) id = goc + '-' + n;
+    return id;
+  }
 
   RAW_PRODUCTS.forEach(function (r, i) {
     if (!r || typeof r !== 'object') return;
-    var id = str(r.id);
     var ten = str(r.ten);
-    if (!id || !ten) { warn('Món thứ ' + (i + 1) + ' thiếu id hoặc ten nên không hiện.'); return; }
-    if (byId[id]) { warn('Có hai món cùng id "' + id + '", chỉ hiện món đầu.'); return; }
+    if (!ten) { warn('Món thứ ' + (i + 1) + ' thiếu tên nên không hiện.'); return; }
+    var id = str(r.id);
+    var anhRieng = id ? 'images/' + id + '.jpg' : '';
+    if (!id || byId[id]) id = taoId(ten);
     var p = {
       id: id,
       ten: ten,
@@ -141,7 +156,7 @@
       gia: parseGia(r.gia),
       donvi: str(r.donvi),
       tt: parseTT(r.tt),
-      anh: str(r.anh) || ('images/' + id + '.jpg'),
+      anh: str(r.anh) || anhRieng,
       mota: str(r.mota),
       gioithieu: str(r.gioithieu)
     };
@@ -213,8 +228,10 @@
     mbarCart: $('.mbar-cart')
   };
 
-  if (!dataOk) {
-    el.dataError.textContent = 'Thực đơn chưa hiện được vì file products.js đang bị lỗi (thường do thiếu dấu phẩy, dấu ngoặc kép hoặc dấu ngoặc). Mở products.js và kiểm tra lại chỗ vừa sửa.';
+  if (!shopOk || !monOk) {
+    el.dataError.textContent = shopOk
+      ? 'Thực đơn chưa hiện được vì file thucdon.js đang bị lỗi. Cách lấy lại bản cũ có trong HUONG-DAN.txt, mục 4.'
+      : 'Trang chưa hiện đủ vì file products.js đang bị lỗi (thường do thiếu dấu phẩy, dấu ngoặc kép hoặc dấu ngoặc). Mở products.js và kiểm tra lại chỗ vừa sửa.';
     el.dataError.hidden = false;
   }
 

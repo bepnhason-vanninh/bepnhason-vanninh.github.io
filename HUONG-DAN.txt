@@ -1,121 +1,137 @@
 HƯỚNG DẪN DÙNG WEB BẾP NHÀ SON
 ==============================
 
-Web gồm các file sau, để chung trong một thư mục:
-  index.html            trang web
-  products.js           THỰC ĐƠN, GIÁ, TRẠNG THÁI  <- file duy nhất cần sửa hằng ngày
-  assets/css/style.css  giao diện (không cần sửa)
-  assets/js/app.js      xử lý đặt món (không cần sửa)
-  images/               ảnh món (xem images/README.txt)
+Địa chỉ web:       https://bepnhason-vanninh.github.io/
 
-Mở thử trên máy: bấm đúp vào index.html là web chạy, không cần cài gì.
-Sửa products.js bằng Notepad (Windows), TextEdit (Mac, chọn chế độ chữ thường)
-hoặc VS Code. Sửa xong bấm Lưu, rồi mở lại index.html để xem.
+Chỗ sửa thực đơn:  https://app.pagescms.org/github/bepnhason-vanninh/bepnhason-vanninh.github.io
+                   (lưu link này lại trên điện thoại cho tiện)
+
+Giá, ảnh, còn hay hết, thêm món, bớt món: làm hết bằng form ở link trên.
+Không phải đụng tới code. Miễn phí.
 
 
 -------------------------------------------------------------
-1. THÊM ẢNH MÓN
+1. LẦN ĐẦU: MỞ CHỖ SỬA THỰC ĐƠN (chỉ làm một lần)
 -------------------------------------------------------------
-Bước 1. Chụp món, để món nằm giữa khung (web sẽ cắt ảnh thành hình tròn).
-Bước 2. Cắt ảnh thành hình vuông, khoảng 800 x 800.
-        Nén cho nhẹ dưới 200KB, ví dụ ở trang squoosh.app hoặc tinypng.com.
-Bước 3. Đổi tên ảnh đúng theo mã món, chữ thường, đuôi .jpg.
-        Ví dụ Chè cốm hạt sen -> checom.jpg. Danh sách tên đầy đủ ở images/README.txt
-Bước 4. Chép ảnh vào thư mục images.
-Bước 5. Mở lại index.html: ảnh tự hiện. Không phải sửa code.
+Bước 1. Vào https://app.pagescms.org, bấm "Sign in with GitHub",
+        đăng nhập bằng tài khoản vothanhtong.
+Bước 2. Khi GitHub hỏi cài ứng dụng Pages CMS: chọn bepnhason-vanninh,
+        chọn "Only select repositories", chọn kho bepnhason-vanninh.github.io,
+        rồi bấm Install.
+Bước 3. Mở link "Chỗ sửa thực đơn" ở đầu trang này, bấm "Thực đơn".
 
-Nếu ảnh không hiện mà vẫn thấy đĩa tròn ghi tên món, thì tên ảnh đang sai.
-Các lỗi hay gặp: CheCom.jpg (có chữ hoa), checom.JPG, checom.png, checom.jpeg,
-"che com.jpg" (có khoảng trắng). Đổi lại cho đúng là được.
-
-Ảnh đầu trang:  images/hero.jpg (đã có ảnh Chè Cốm, Xôi Cốm)
-Ảnh câu chuyện: images/cauchuyen.jpg (ngang 4:3)
-Ảnh chia sẻ lên Facebook: images/share.jpg (ngang, đúng 1200 x 630)
+Mời Son vào sửa chung (Son không cần tài khoản GitHub):
+  - Bấm "Collaborators", bấm nút mời ở góc trên bên phải, ghi email của Son,
+    bấm "Send invitations".
+  - Trong vòng 24 giờ, Son mở email, bấm link trong đó và đăng nhập bằng đúng
+    email đó. Quá 24 giờ thì mời lại.
+Không muốn cho sửa nữa thì cũng vào "Collaborators" để gỡ ra.
 
 
 -------------------------------------------------------------
-2. SỬA GIÁ
+2. SỬA GIÁ, BÁO HẾT, THÊM ẢNH
 -------------------------------------------------------------
-Bước 1. Mở products.js, tìm tên món (bấm Ctrl+F trên Windows, Cmd+F trên Mac).
-Bước 2. Sửa dòng gia:
-          gia: null,        ->  gia: 25000,
-        Chỉ ghi số: không dấu chấm, không chữ "đ", không khoảng trắng.
-        Muốn bỏ giá (web hiện "Liên hệ báo giá"): ghi lại  gia: null,
-Bước 3. Lưu file, mở lại index.html để xem giá mới.
+Mở chỗ sửa thực đơn, bấm "Thực đơn", nhấn vào món cần sửa:
+  - Giá:          gõ 25.000 hay 25000 đều được. Để trống thì web ghi
+                  "Liên hệ báo giá". Món bán theo ký thì giá là giá 1 ký.
+  - Tình trạng:   chọn Còn hàng, Nhận đặt trước hoặc Hết.
+                  Món Hết bị làm mờ và khách không đặt được.
+  - Ảnh:          bấm "Upload", chọn ảnh trong máy. Ảnh to cũng được, web tự thu
+                  nhỏ. Chụp món nằm giữa khung, vì web cắt ảnh thành hình tròn.
+                  Đổi ảnh khác: bấm hình thùng rác trên ảnh cũ, rồi bấm "Upload".
+  - Giá khi mua nhiều: ví dụ mua từ 5 thì mỗi cái 590.000. Web tự tính tiền.
 
-Món ghi donvi: "ký" thì giá là giá 1 ký. Khách đặt 1,5 ký, web tự nhân ra tiền.
+Sửa xong hết rồi bấm "Save" ở trên cùng, một lần là đủ.
+Chờ 1 đến 2 phút, tải lại trang web là thấy.
 
-Giá sỉ (đặt nhiều thì rẻ hơn): thêm dòng giasi vào món, xem mẫu ở món
-"Giỏ quà Tết mã 38" trong products.js:
-    giasi: [ { tu: 5, gia: 590000 }, { tu: 10, gia: 580000 } ]
-Khách chọn từ 5 giỏ, web tự tính 590.000đ mỗi giỏ.
-
-
--------------------------------------------------------------
-3. BÁO HẾT MÓN
--------------------------------------------------------------
-Bước 1. Mở products.js, tìm món.
-Bước 2. Sửa dòng tt:
-          tt: "Còn hàng",   ->  tt: "Hết",
-        Món hết sẽ bị làm mờ, khóa nút đặt, và không hiện trong phần gợi ý.
-Bước 3. Có hàng lại thì sửa về  tt: "Còn hàng",  hoặc  tt: "Nhận đặt trước",
-
-Chỉ dùng một trong ba chữ: "Còn hàng"   "Nhận đặt trước"   "Hết"
+Chưa bấm Save mà lỡ thoát ra: chữ đang gõ dở còn giữ trong máy đó (chữ "Draft").
 
 
 -------------------------------------------------------------
-4. THÊM HOẶC BỚT MÓN
+3. THÊM HOẶC BỚT MÓN
 -------------------------------------------------------------
-Thêm món: chép nguyên một khối từ dấu { tới dấu }, dán xuống dưới món cuối cùng,
-nhớ có dấu phẩy giữa hai khối, rồi đổi id, ten, nhom, gia, donvi, tt, anh, mota,
-gioithieu.
-  - id viết liền, không dấu, chữ thường, không trùng món khác (ví dụ "banhtet").
-  - nhom ghi giống một tên trong danh sách NHOM để món vào đúng tab.
-  - anh ghi "images/<id>.jpg", ví dụ "images/banhtet.jpg".
-Bớt món: xóa nguyên khối { ... } của món đó, kể cả dấu phẩy ngay sau nó.
+Thêm món: kéo xuống cuối danh sách, bấm "Add item". Có thêm một dòng tên là
+"Món mới". Nhấn vào dòng đó, ghi tên, chọn nhóm, thêm giá và ảnh, bấm "Save".
+Chỉ bắt buộc có tên, nhóm và tình trạng. Những ô khác để trống cũng được.
 
-Giới thiệu món: khách nhấn vào một món thì hiện ảnh lớn, giá và đoạn giới thiệu.
-Sửa chữ ở dòng gioithieu của món đó, ví dụ:
-    gioithieu: "Khoai mì nấu mềm, thấm nước cốt dừa, thêm lớp dừa nạo trên mặt.",
-Bên trong đừng gõ dấu ngoặc kép ". Món không có dòng này thì chỉ hiện ảnh và giá.
+Món gần giống món đã có: bấm dấu ba chấm ở cuối dòng món đó, chọn "Duplicate",
+rồi sửa lại dòng vừa có thêm.
 
-Gửi khách link thẳng tới một món: ghi thêm #mon-<id> sau địa chỉ web, ví dụ
-    https://bepnhason-vanninh.github.io/#mon-khoaimicotdua
+Bớt món: bấm dấu ba chấm, chọn "Remove item", bấm "Remove", rồi "Save".
+Chỉ tạm hết hàng thì đừng xóa, chọn Tình trạng là Hết.
 
-Đổi món gợi ý ở phần Đặt món: sửa danh sách goiy trong SHOP (ghi id món).
-Đổi số điện thoại: sửa sdt trong SHOP. Mọi nút Gọi và nút Zalo trên web lấy số này.
+Đổi thứ tự: nắm hình sáu chấm ở đầu dòng, kéo lên hoặc kéo xuống.
 
-Lỡ gõ sai dấu thì đầu trang hiện dòng đỏ báo products.js bị lỗi.
-Kiểm tra lại chỗ vừa sửa: thiếu dấu phẩy, thiếu dấu ngoặc kép " hoặc dấu ngoặc.
+Gửi khách link thẳng tới một món: mở web, nhấn vào món, rồi chép địa chỉ
+trên thanh địa chỉ. Ví dụ: https://bepnhason-vanninh.github.io/#mon-khoaimicotdua
 
 
 -------------------------------------------------------------
-5. WEB TRÊN MẠNG (GitHub Pages, miễn phí)
+4. LỠ TAY SỬA SAI, LẤY LẠI BẢN CŨ
 -------------------------------------------------------------
-Địa chỉ web:        https://bepnhason-vanninh.github.io/
+Mỗi lần bấm Save, GitHub giữ lại một bản. Không mất bản nào.
+
+Cách dễ nhất: mở thư mục web này bằng Claude, nói
+"lấy lại thực đơn của lần lưu trước".
+
+Tự làm trên máy tính:
+Bước 1. Mở https://github.com/bepnhason-vanninh/bepnhason-vanninh.github.io/commits/main/thucdon.js
+        Mỗi dòng là một lần lưu, mới nhất ở trên.
+Bước 2. Ở dòng cần lấy lại, bấm hình tờ giấy bên phải (View code at this point).
+Bước 3. Bấm nút chép (Copy raw file) ở góc phải khung chữ.
+Bước 4. Mở https://github.com/bepnhason-vanninh/bepnhason-vanninh.github.io/edit/main/thucdon.js
+        xóa hết chữ cũ, dán vào, bấm "Commit changes".
+
+File thucdon.js do Pages CMS ghi. Đừng tự gõ sửa trong file này, nhất là dòng
+đầu và dòng cuối, sai là form không mở được.
+
+
+-------------------------------------------------------------
+5. SỐ ĐIỆN THOẠI, KHU VỰC GIAO, MÓN GỢI Ý, NHÓM MÓN
+-------------------------------------------------------------
+Mấy thứ này ít đổi nên vẫn nằm trong file products.js, có ghi chú từng dòng.
+Sửa trên github.com: mở products.js, bấm hình cây bút, sửa chữ nằm trong dấu
+ngoặc kép, bấm "Commit changes".
+  - sdt:    số điện thoại. Mọi nút Gọi và nút Zalo trên web lấy số này.
+  - khuvuc: khu vực giao hàng.
+  - goiy:   món gợi ý ở phần Đặt món (ghi "id" của món, xem trong thucdon.js).
+  - NHOM:   thứ tự các nhóm. Thêm nhóm mới thì ghi thêm tên vào đây, và ghi đúng
+            tên đó vào dòng "values" của ô Nhóm trong file .pages.yml.
+
+Lỡ gõ sai dấu thì đầu trang web hiện dòng đỏ báo products.js bị lỗi. Kiểm tra
+chỗ vừa sửa: thiếu dấu phẩy, thiếu dấu ngoặc kép " hoặc dấu ngoặc.
+
+
+-------------------------------------------------------------
+6. WEB TRÊN MẠNG (GitHub Pages, miễn phí)
+-------------------------------------------------------------
 Tổ chức GitHub:     bepnhason-vanninh (đăng nhập GitHub bằng tài khoản vothanhtong)
 Kho chứa web:       https://github.com/bepnhason-vanninh/bepnhason-vanninh.github.io
 
-Web chạy từ kho chứa trên, nhánh main. Sửa file nào trong kho thì web đổi theo.
-Muốn cho Son tự sửa: Son tạo tài khoản GitHub riêng, rồi vào trang tổ chức
-bepnhason-vanninh > People > Invite member để mời Son vào.
-Kho phải để Public thì mới dùng GitHub Pages miễn phí được, nên ai cũng xem
-được các file trong kho. Đừng để thông tin riêng trong thư mục web.
+Trong kho có:
+  index.html            trang web
+  thucdon.js            các món (Pages CMS tự ghi, đừng sửa tay)
+  products.js           thông tin quán
+  images/               ảnh (xem images/README.txt)
+  assets/               giao diện và xử lý đặt món (không cần sửa)
+  .pages.yml            quy định form có những ô nào (không cần sửa)
+  .github/workflows/    bước tự thu nhỏ ảnh (không cần sửa)
 
-Sửa web sau khi đã đưa lên:
-  - Sửa giá, báo hết: trên github.com, mở products.js, bấm hình cây bút,
-    sửa, rồi bấm Commit changes. Làm được cả trên điện thoại.
-  - Thêm ảnh: mở thư mục images trên github.com, bấm Add file, chọn Upload files,
-    kéo ảnh vào, bấm Commit changes.
-  - Sửa file trên máy tính (thư mục web này) thì phải đưa lên lại mới thấy.
-    Mở Terminal trong thư mục web, gõ:
-        git pull
-        git add -A
-        git commit -m "Sua gia"
-        git push
-    Đã sửa trên github.com thì nhớ chạy git pull trước, để máy có bản mới nhất.
-  - Web cập nhật sau 1 đến 2 phút. Điện thoại còn thấy bản cũ thì tải lại trang
-    (GitHub giữ bản cũ tối đa 10 phút).
+Kho phải để Public thì mới dùng GitHub Pages miễn phí được, nên ai cũng xem được
+các file trong kho, kể cả bản cũ. Đừng để thông tin riêng trong đó.
+Ảnh chụp bằng điện thoại có thể kèm vị trí chụp. Web tự xóa vị trí khỏi ảnh đang
+dùng, nhưng bản gốc vẫn nằm trong lịch sử của kho. Ảnh chụp ở nhà mà ngại lộ chỗ
+ở thì gửi ảnh qua Zalo rồi tải về dùng, hoặc tắt vị trí của Camera trước khi chụp.
+
+Xem thử trên máy: bấm đúp vào index.html là web chạy, không cần cài gì.
+
+Sửa file trong thư mục web trên máy tính thì phải đưa lên lại mới thấy.
+Mở Terminal trong thư mục web, gõ:
+    git pull
+    git add -A
+    git commit -m "Sua web"
+    git push
+Luôn chạy git pull trước, vì thực đơn có thể vừa được sửa bằng form.
 
 Ảnh xem trước khi chia sẻ lên Facebook:
   - Hiện web dùng tạm ảnh đầu trang hero.jpg.
@@ -131,17 +147,12 @@ Muốn tên miền riêng (ví dụ bepnhason.com): phải mua, khoảng vài tr
 đồng mỗi năm. Mua xong vào Settings > Pages của kho, mục Custom domain,
 gắn vào web đang chạy, không phải làm lại web.
 
-Cách khác, không cần GitHub: Netlify Drop
-  - Vào app.netlify.com/drop, đăng nhập (miễn phí) để link không bị xóa.
-  - Kéo nguyên thư mục web thả vào trang, có ngay link dạng https://....netlify.app
-  - Mỗi lần sửa thì kéo thả lại cả thư mục (ở mục Deploys của trang web đó).
-
 
 -------------------------------------------------------------
-6. ĐƠN HÀNG ĐẾN BẰNG CÁCH NÀO
+7. ĐƠN HÀNG ĐẾN BẰNG CÁCH NÀO
 -------------------------------------------------------------
 Web không lưu đơn, không gửi đơn đi đâu, không thu tiền online.
 Khách bấm "Đặt hàng trên Zalo": web chép sẵn nội dung đơn vào máy khách rồi mở
-Zalo của số trong SHOP.sdt. Khách dán vào khung chat và bấm gửi.
+Zalo của số ghi trong products.js. Khách dán vào khung chat và bấm gửi.
 Son nhận đơn qua tin nhắn Zalo (hoặc cuộc gọi), rồi báo lại giá, phí giao
 và giờ giao cho khách.
