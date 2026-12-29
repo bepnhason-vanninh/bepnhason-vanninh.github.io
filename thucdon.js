@@ -244,25 +244,6 @@ window.THUCDON =
       "mota": "Báo giá theo size",
       "gioithieu": "Mực cán mỏng, tẩm gia vị, xếp sẵn trong hộp. Nướng sơ cho thơm rồi xé nhỏ ăn.",
       "id": "muccan"
-    },
-    {
-      "ten": "Mực khô",
-      "tt": "Nhận đặt trước",
-      "nhom": "Hàng Tết",
-      "anh": "images/muckho.jpg",
-      "mota": "Báo giá theo size",
-      "gioithieu": "Mực khô nguyên con, còn râu. Nướng than hoặc nướng cồn, xé nhỏ chấm tương ớt.",
-      "id": "muckho"
-    },
-    {
-      "ten": "Gà rán",
-      "gia": "50.000",
-      "donvi": "cái",
-      "tt": "Còn hàng",
-      "nhom": "Chè và xôi",
-      "anh": "images/e27a406a821fabc83430db94.jpg",
-      "mota": "gà tes ",
-      "gioithieu": "gà tes hi"
     }
   ]
 }
