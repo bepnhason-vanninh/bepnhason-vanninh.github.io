@@ -262,7 +262,7 @@ window.THUCDON =
       "nhom": "Chè và xôi",
       "anh": "images/e27a406a821fabc83430db94.jpg",
       "mota": "gà tes ",
-      "gioithieu": "gà tes "
+      "gioithieu": "gà tes hi"
     }
   ]
 }
